@@ -1,6 +1,7 @@
 #!/bin/bash
 
 set -e -u -x
+set -o pipefail
 
 scriptdir="$(readlink -f "$(dirname "${0}")")"
 
