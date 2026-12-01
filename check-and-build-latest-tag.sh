@@ -38,7 +38,14 @@ else
               | python3 -c "
 import sys, re
 from packaging import version
-tags = sys.stdin.read().strip().split('\n')
+tags = []
+for tag in sys.stdin.read().strip().split('\n'):
+    try:
+        version.parse(tag.lstrip('v'))
+        tags.append(tag)
+    except version.InvalidVersion:
+        pass
+
 tags.sort(key=lambda t: version.parse(t.lstrip('v')))
 for tag in tags: print(tag)
 " | tail -n 1)
