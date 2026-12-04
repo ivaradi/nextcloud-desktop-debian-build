@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 6e807cf618..ac3834da03 100644
+index 528e888144..6f264e45a5 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -30,7 +30,7 @@ set(BIN_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
@@ -608,7 +608,7 @@ index 0000000000..5d6db9b79e
 +//-----------------------------------------------------------------------------
 +//-----------------------------------------------------------------------------
 diff --git a/src/common/syncjournaldb.cpp b/src/common/syncjournaldb.cpp
-index 301d020215..f3323fe84c 100644
+index 04d2440c74..3be883c46a 100644
 --- a/src/common/syncjournaldb.cpp
 +++ b/src/common/syncjournaldb.cpp
 @@ -28,6 +28,8 @@
@@ -655,7 +655,7 @@ index a48d341c2e..09577a4eee 100644
              continue;
          }
 diff --git a/src/gui/CMakeLists.txt b/src/gui/CMakeLists.txt
-index f9e212eccd..19df5c1f73 100644
+index 84668fe931..32ea337cf9 100644
 --- a/src/gui/CMakeLists.txt
 +++ b/src/gui/CMakeLists.txt
 @@ -5,7 +5,7 @@ project(gui)
@@ -680,7 +680,7 @@ index f9e212eccd..19df5c1f73 100644
  add_subdirectory(search)
  add_subdirectory(sharing)
  include(assistant/CMakeLists.txt)
-@@ -625,10 +631,17 @@ target_link_libraries(nextcloudCore
+@@ -626,10 +632,17 @@ target_link_libraries(nextcloudCore
    Qt::Quick
    Qt::QuickControls2
    Qt::QuickWidgets
@@ -699,7 +699,7 @@ index f9e212eccd..19df5c1f73 100644
  if(KF6GuiAddons_FOUND)
    target_link_libraries(nextcloudCore
      PUBLIC
-@@ -891,3 +904,120 @@ if(NOT BUILD_OWNCLOUD_OSX_BUNDLE AND NOT WIN32)
+@@ -916,3 +929,120 @@ if(NOT BUILD_OWNCLOUD_OSX_BUNDLE AND NOT WIN32)
  endif()
  
  configure_file(configgui.h.in ${CMAKE_CURRENT_BINARY_DIR}/configgui.h)
@@ -1085,7 +1085,7 @@ index bc21faee16..465ebb62a7 100644
  #include <QJsonDocument>
  #include <QJsonObject>
 diff --git a/src/gui/advancedsettings.cpp b/src/gui/advancedsettings.cpp
-index 3850cc0ee9..c54d81c438 100644
+index 29e1a32494..036398a08a 100644
 --- a/src/gui/advancedsettings.cpp
 +++ b/src/gui/advancedsettings.cpp
 @@ -9,6 +9,7 @@
@@ -1104,9 +1104,9 @@ index 3850cc0ee9..c54d81c438 100644
  #include <KZip>
 +#endif
  
- #include <QDir>
- #include <QDirIterator>
-@@ -126,6 +129,7 @@ QVector<ZipEntry> createDebugArchiveFileList()
+ #include <QAbstractButton>
+ #include <QCoreApplication>
+@@ -130,6 +133,7 @@ QVector<ZipEntry> createDebugArchiveFileList()
      return list;
  }
  
@@ -1114,7 +1114,7 @@ index 3850cc0ee9..c54d81c438 100644
  bool createDebugArchive(const QString &filename)
  {
      auto entries = createDebugArchiveFileList();
-@@ -204,6 +208,8 @@ bool createDebugArchive(const QString &filename)
+@@ -208,6 +212,8 @@ bool createDebugArchive(const QString &filename)
      return true;
  }
  
@@ -1123,7 +1123,7 @@ index 3850cc0ee9..c54d81c438 100644
  } // namespace
  
  namespace OCC {
-@@ -434,6 +440,7 @@ void AdvancedSettings::pickDebugArchiveLocation(std::function<void(const QString
+@@ -438,6 +444,7 @@ void AdvancedSettings::pickDebugArchiveLocation(std::function<void(const QString
  
  void AdvancedSettings::slotCreateDebugArchive()
  {
@@ -1131,7 +1131,7 @@ index 3850cc0ee9..c54d81c438 100644
      const QPointer<AdvancedSettings> settings(this);
      _debugArchiveLocationPicker([settings](const QString &destination) {
          if (!settings || destination.isEmpty() || !createDebugArchive(destination)) {
-@@ -444,6 +451,13 @@ void AdvancedSettings::slotCreateDebugArchive()
+@@ -448,6 +455,13 @@ void AdvancedSettings::slotCreateDebugArchive()
                                   tr("Debug Archive Created"),
                                   tr("Redact information deemed sensitive before sharing! Debug archive created at %1").arg(destination));
      });
@@ -1146,7 +1146,7 @@ index 3850cc0ee9..c54d81c438 100644
  
  void AdvancedSettings::slotRemotePollIntervalChanged(int seconds)
 diff --git a/src/gui/application.cpp b/src/gui/application.cpp
-index 6438a20c03..1f78aa4836 100644
+index 612ca33bce..8080e7b5af 100644
 --- a/src/gui/application.cpp
 +++ b/src/gui/application.cpp
 @@ -32,6 +32,7 @@
@@ -1157,7 +1157,7 @@ index 6438a20c03..1f78aa4836 100644
  
  #include "config.h"
  #include "settings/managedsettingsschema.h"
-@@ -1284,7 +1285,7 @@ void Application::setupTranslations()
+@@ -1329,7 +1330,7 @@ void Application::setupTranslations()
      qCInfo(lcApplication) << "System UI languages are:" << QLocale::system().uiLanguages();
      auto choosenLanguage = enforcedLanguage();
      if (choosenLanguage.isEmpty()) {
@@ -1399,7 +1399,7 @@ index 5ade639726..aa9565c9b5 100644
                  }
              }
 diff --git a/src/gui/folderman.cpp b/src/gui/folderman.cpp
-index fd6f66d7e0..67d35a76cd 100644
+index 9111107e1e..4d77ccc7d2 100644
 --- a/src/gui/folderman.cpp
 +++ b/src/gui/folderman.cpp
 @@ -16,6 +16,7 @@
@@ -2902,7 +2902,7 @@ index dc2cfe6022..9eb7a4ad9a 100644
          msg += tr("Fingerprint (SHA1): <tt>%1</tt>").arg(sha1sum) + QL("<br/>");
      }
 diff --git a/src/gui/systray.cpp b/src/gui/systray.cpp
-index e8e3674a0f..01633acfb6 100644
+index fc9d32674c..c8893f7eb3 100644
 --- a/src/gui/systray.cpp
 +++ b/src/gui/systray.cpp
 @@ -47,6 +47,8 @@
@@ -2992,10 +2992,10 @@ index 835bcaa1bd..6cc3a09440 100644
 +    }
  }
 diff --git a/src/gui/tray/asyncimageresponse.cpp b/src/gui/tray/asyncimageresponse.cpp
-index 53b9990609..49b3fe904b 100644
+index 27211bb56d..e3c7d3ebc3 100644
 --- a/src/gui/tray/asyncimageresponse.cpp
 +++ b/src/gui/tray/asyncimageresponse.cpp
-@@ -11,6 +11,8 @@
+@@ -12,6 +12,8 @@
  #include <QPainter>
  #include <QSvgRenderer>
  
@@ -3042,7 +3042,7 @@ index bc14986d1f..0271059353 100644
  #include <QTimer>
  #include <QJsonDocument>
 diff --git a/src/gui/wizard/accountwizardcontroller.cpp b/src/gui/wizard/accountwizardcontroller.cpp
-index 3d9f4791a1..6b21c07c18 100644
+index 70efd3014e..79b26c6136 100644
 --- a/src/gui/wizard/accountwizardcontroller.cpp
 +++ b/src/gui/wizard/accountwizardcontroller.cpp
 @@ -5,6 +5,8 @@
@@ -3054,7 +3054,7 @@ index 3d9f4791a1..6b21c07c18 100644
  #include "account.h"
  #include "accountmanager.h"
  #include "clientproxy.h"
-@@ -2212,7 +2214,7 @@ bool AccountWizardController::checkDowngradeAdvised(QNetworkReply *reply) const
+@@ -2208,7 +2210,7 @@ bool AccountWizardController::checkDowngradeAdvised(QNetworkReply *reply) const
          break;
      }
  
@@ -3255,7 +3255,7 @@ index 6fb29e0a4f..8475cc8848 100644
                                    << reply->url().toString()
                                    << reply->request().rawHeader("X-Request-ID"_ba)
 diff --git a/src/libsync/account.cpp b/src/libsync/account.cpp
-index e1979bdd44..6f48564c47 100644
+index 1587a6da0b..33e78f164a 100644
 --- a/src/libsync/account.cpp
 +++ b/src/libsync/account.cpp
 @@ -24,6 +24,7 @@
@@ -3266,7 +3266,7 @@ index e1979bdd44..6f48564c47 100644
  #include "clientsideencryption.h"
  #include "ocsuserstatusconnector.h"
  
-@@ -1329,7 +1330,8 @@ void Account::listRemoteFolder(QPromise<OCC::PlaceholderCreateInfo> *promise, co
+@@ -1326,7 +1327,8 @@ void Account::listRemoteFolder(QPromise<OCC::PlaceholderCreateInfo> *promise, co
              return;
          }
  
@@ -3363,7 +3363,7 @@ index 73a10d4eb2..f0cab6c0cb 100644
      return decryptedAndUnGzipped;
  }
 diff --git a/src/libsync/discovery.cpp b/src/libsync/discovery.cpp
-index 133c4e0da1..3f6fc51773 100644
+index 075f56a900..db8a81b0b9 100644
 --- a/src/libsync/discovery.cpp
 +++ b/src/libsync/discovery.cpp
 @@ -23,6 +23,7 @@
@@ -3423,7 +3423,7 @@ index dcb32a1339..c6df7617d1 100644
  #include "vio/csync_vio_local.h"
  #include "std/c_time.h"
 diff --git a/src/libsync/foldermetadata.cpp b/src/libsync/foldermetadata.cpp
-index 004e45547e..f8ae4c2dc8 100644
+index 883ba53999..3b130164a2 100644
 --- a/src/libsync/foldermetadata.cpp
 +++ b/src/libsync/foldermetadata.cpp
 @@ -3,6 +3,7 @@
@@ -3434,7 +3434,7 @@ index 004e45547e..f8ae4c2dc8 100644
  #include "foldermetadata.h"
  #include "account.h"
  #include "clientsideencryption.h"
-@@ -1290,4 +1291,4 @@ bool FolderMetadata::verifyMetadataKey(const QByteArray &metadataKey) const
+@@ -1289,4 +1290,4 @@ bool FolderMetadata::verifyMetadataKey(const QByteArray &metadataKey) const
  }
  }
  
@@ -3637,7 +3637,7 @@ index 0000000000..ba7eb44067
 +
 +QByteArray unGzipData(const QByteArray& inputData);
 diff --git a/src/libsync/logger.cpp b/src/libsync/logger.cpp
-index 19370b0cd4..0074dc26fe 100644
+index b901cd24ea..8963aeadb1 100644
 --- a/src/libsync/logger.cpp
 +++ b/src/libsync/logger.cpp
 @@ -7,6 +7,7 @@
@@ -3782,7 +3782,7 @@ index c30564cfd3..ee25140553 100644
          if (policy != validKeys.cend() && policy->serverEnforceable && isServerKeyValueValid(key, value)) {
              serverSettings.enforced.insert(key, value);
 diff --git a/src/libsync/syncengine.cpp b/src/libsync/syncengine.cpp
-index 684f74db47..0f05c7e848 100644
+index 706536a323..47c1ec92eb 100644
 --- a/src/libsync/syncengine.cpp
 +++ b/src/libsync/syncengine.cpp
 @@ -18,6 +18,7 @@
@@ -3923,7 +3923,7 @@ index ff7756e23e..9741b2b355 100644
          if (fileInfo.isShared) {
              if (fileInfo.downloadForbidden) {
 diff --git a/test/testaccount.cpp b/test/testaccount.cpp
-index 98a29d1234..647eddfe1c 100644
+index 5710a25f15..ae28397838 100644
 --- a/test/testaccount.cpp
 +++ b/test/testaccount.cpp
 @@ -12,6 +12,7 @@
@@ -3959,18 +3959,6 @@ index 4bfaf2bb5a..a2c5237690 100644
  
  #include <QTest>
  #include <QHash>
-diff --git a/test/testdatefieldbackend.cpp b/test/testdatefieldbackend.cpp
-index a0c21bd2d1..ba603fb759 100644
---- a/test/testdatefieldbackend.cpp
-+++ b/test/testdatefieldbackend.cpp
-@@ -10,6 +10,7 @@
- #include <QTest>
- #include <QSignalSpy>
- #include <QStandardPaths>
-+#include <QTimeZone>
- 
- using namespace OCC;
- 
 diff --git a/test/testfilesystem.cpp b/test/testfilesystem.cpp
 index 460c6f70cb..c735fd9706 100644
 --- a/test/testfilesystem.cpp
@@ -3996,7 +3984,7 @@ index 8efa0fa87a..75cc923925 100644
  
  #include "account.h"
 diff --git a/test/testfolderman.cpp b/test/testfolderman.cpp
-index 4aaba4a0a4..1fea9521b0 100644
+index fc5e6b33e5..2a9e39b701 100644
 --- a/test/testfolderman.cpp
 +++ b/test/testfolderman.cpp
 @@ -16,6 +16,7 @@
@@ -4048,7 +4036,7 @@ index 48d9340ab3..33d0f68806 100644
          QVERIFY(mask);
          QCOMPARE(effect->property("maskSource").value<QObject *>(), mask);
 diff --git a/test/testsyncengine.cpp b/test/testsyncengine.cpp
-index ea7360cafc..be0d8dd02d 100644
+index 2e46874e2f..6d9aa56414 100644
 --- a/test/testsyncengine.cpp
 +++ b/test/testsyncengine.cpp
 @@ -18,6 +18,7 @@
@@ -4060,10 +4048,10 @@ index ea7360cafc..be0d8dd02d 100644
  #include <QFile>
  #include <QtTest>
 diff --git a/test/testsyncjournaldb.cpp b/test/testsyncjournaldb.cpp
-index 9f09096c42..5d358d3f91 100644
+index af77779f7f..ac5e8255bc 100644
 --- a/test/testsyncjournaldb.cpp
 +++ b/test/testsyncjournaldb.cpp
-@@ -14,6 +14,7 @@
+@@ -15,6 +15,7 @@
  
  #include "common/syncjournaldb.h"
  #include "common/syncjournalfilerecord.h"
@@ -4072,7 +4060,7 @@ index 9f09096c42..5d358d3f91 100644
  
  using namespace OCC;
 diff --git a/test/testsyncvirtualfiles.cpp b/test/testsyncvirtualfiles.cpp
-index 11af434bcc..f1488260dd 100644
+index 5271a51052..d7189094ae 100644
 --- a/test/testsyncvirtualfiles.cpp
 +++ b/test/testsyncvirtualfiles.cpp
 @@ -11,6 +11,7 @@
