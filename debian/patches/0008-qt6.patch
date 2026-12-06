@@ -92,10 +92,10 @@ index 0000000000..ccded5d62e
 +#include "qtcompat.h"
 diff --git a/src/common/qtcompat.h b/src/common/qtcompat.h
 new file mode 100644
-index 0000000000..5d6db9b79e
+index 0000000000..5d81a7503c
 --- /dev/null
 +++ b/src/common/qtcompat.h
-@@ -0,0 +1,511 @@
+@@ -0,0 +1,553 @@
 +
 +#pragma once
 +
@@ -478,6 +478,48 @@ index 0000000000..5d6db9b79e
 +
 +//-----------------------------------------------------------------------------
 +
++#include <QNetworkInformation>
++
++// QNetworkInformation::loadDefaultBackend() and QNetworkInformation::supportedFeatures()
++// were introduced in Qt 6.3.
++#if QT_VERSION>=QT_VERSION_CHECK(6, 3, 0)
++
++inline bool QNetworkInformationLoadDefaultBackend()
++{
++    return QNetworkInformation::loadDefaultBackend();
++}
++
++inline QNetworkInformation::Features QNetworkInformationSupportedFeatures(const QNetworkInformation *networkInformation)
++{
++    return networkInformation->supportedFeatures();
++}
++
++#else // QT_VERSION>=QT_VERSION_CHECK(6, 3, 0)
++
++// Qt 6.2 has no concept of a platform-default backend: loading a backend which
++// reports reachability yields the same backend the default loading picks.
++inline bool QNetworkInformationLoadDefaultBackend()
++{
++    return QNetworkInformation::load(QNetworkInformation::Feature::Reachability);
++}
++
++// Qt 6.2 only knows the Reachability and CaptivePortal features.
++inline QNetworkInformation::Features QNetworkInformationSupportedFeatures(const QNetworkInformation *networkInformation)
++{
++    QNetworkInformation::Features features;
++    if (networkInformation->supports(QNetworkInformation::Feature::Reachability)) {
++        features |= QNetworkInformation::Feature::Reachability;
++    }
++    if (networkInformation->supports(QNetworkInformation::Feature::CaptivePortal)) {
++        features |= QNetworkInformation::Feature::CaptivePortal;
++    }
++    return features;
++}
++
++#endif // QT_VERSION>=QT_VERSION_CHECK(6, 3, 0)
++
++//-----------------------------------------------------------------------------
++
 +#endif // QT_NETWORK_LIB
 +
 +//-----------------------------------------------------------------------------
@@ -655,7 +697,7 @@ index a48d341c2e..09577a4eee 100644
              continue;
          }
 diff --git a/src/gui/CMakeLists.txt b/src/gui/CMakeLists.txt
-index 84668fe931..32ea337cf9 100644
+index e17352d3ed..468487ca28 100644
 --- a/src/gui/CMakeLists.txt
 +++ b/src/gui/CMakeLists.txt
 @@ -5,7 +5,7 @@ project(gui)
@@ -667,7 +709,7 @@ index 84668fe931..32ea337cf9 100644
  find_package(KF6GuiAddons)
  
  if(CMAKE_BUILD_TYPE MATCHES Debug)
-@@ -288,6 +288,12 @@ IF(BUILD_UPDATER)
+@@ -292,6 +292,12 @@ IF(BUILD_UPDATER)
      )
  endif()
  
@@ -680,7 +722,7 @@ index 84668fe931..32ea337cf9 100644
  add_subdirectory(search)
  add_subdirectory(sharing)
  include(assistant/CMakeLists.txt)
-@@ -626,10 +632,17 @@ target_link_libraries(nextcloudCore
+@@ -636,10 +642,17 @@ target_link_libraries(nextcloudCore
    Qt::Quick
    Qt::QuickControls2
    Qt::QuickWidgets
@@ -699,7 +741,7 @@ index 84668fe931..32ea337cf9 100644
  if(KF6GuiAddons_FOUND)
    target_link_libraries(nextcloudCore
      PUBLIC
-@@ -916,3 +929,120 @@ if(NOT BUILD_OWNCLOUD_OSX_BUNDLE AND NOT WIN32)
+@@ -926,3 +939,120 @@ if(NOT BUILD_OWNCLOUD_OSX_BUNDLE AND NOT WIN32)
  endif()
  
  configure_file(configgui.h.in ${CMAKE_CURRENT_BINARY_DIR}/configgui.h)
@@ -872,7 +914,7 @@ index ff5e964ca1..668db13d16 100644
                  merged.defaults.insert(key, value);
              }
 diff --git a/src/gui/accountsettings.cpp b/src/gui/accountsettings.cpp
-index 9229b3a40b..68ca16ce08 100644
+index e5f56bdd2b..d43e3b47fa 100644
 --- a/src/gui/accountsettings.cpp
 +++ b/src/gui/accountsettings.cpp
 @@ -10,6 +10,7 @@
@@ -897,7 +939,7 @@ index 11a7ad087e..97d3053bbd 100644
  #include "accountstate.h"
  #include "common/filesystembase.h"
 diff --git a/src/gui/accountstate.cpp b/src/gui/accountstate.cpp
-index 2c7918b466..4deed23a93 100644
+index b7c066b00c..d5283e5d79 100644
 --- a/src/gui/accountstate.cpp
 +++ b/src/gui/accountstate.cpp
 @@ -18,6 +18,7 @@
@@ -921,7 +963,7 @@ index 347f5f2865..7e7da48870 100644
  using namespace Qt::StringLiterals;
  
 diff --git a/src/gui/activity/activitylistmodel.cpp b/src/gui/activity/activitylistmodel.cpp
-index 857fc0a88c..7c2a0af365 100644
+index c1d0151db4..22dab2fed7 100644
 --- a/src/gui/activity/activitylistmodel.cpp
 +++ b/src/gui/activity/activitylistmodel.cpp
 @@ -19,6 +19,7 @@
@@ -1146,10 +1188,10 @@ index 29e1a32494..036398a08a 100644
  
  void AdvancedSettings::slotRemotePollIntervalChanged(int seconds)
 diff --git a/src/gui/application.cpp b/src/gui/application.cpp
-index 612ca33bce..8080e7b5af 100644
+index 458d6872aa..2e2b239f6c 100644
 --- a/src/gui/application.cpp
 +++ b/src/gui/application.cpp
-@@ -32,6 +32,7 @@
+@@ -33,6 +33,7 @@
  #include "csync_exclude.h"
  #include "owncloudsetupwizard.h"
  #include "version.h"
@@ -1157,7 +1199,7 @@ index 612ca33bce..8080e7b5af 100644
  
  #include "config.h"
  #include "settings/managedsettingsschema.h"
-@@ -1329,7 +1330,7 @@ void Application::setupTranslations()
+@@ -1338,7 +1339,7 @@ void Application::setupTranslations()
      qCInfo(lcApplication) << "System UI languages are:" << QLocale::system().uiLanguages();
      auto choosenLanguage = enforcedLanguage();
      if (choosenLanguage.isEmpty()) {
@@ -1376,7 +1418,7 @@ index 0000000000..3af9d5c90e
 +@QML_NC_CONTEXT_MENU_TEXT_FIELD@
 +}
 diff --git a/src/gui/filedetails/FileDetailsPage.qml b/src/gui/filedetails/FileDetailsPage.qml
-index 5ade639726..aa9565c9b5 100644
+index 1d21b33c3d..c26938b799 100644
 --- a/src/gui/filedetails/FileDetailsPage.qml
 +++ b/src/gui/filedetails/FileDetailsPage.qml
 @@ -196,9 +196,17 @@ Page {
@@ -1556,7 +1598,7 @@ diff --git a/src/gui/integration/FileActionsWindow.qml b/src/gui/integration/Fil
 similarity index 98%
 rename from src/gui/integration/FileActionsWindow.qml
 rename to src/gui/integration/FileActionsWindow.qml.in
-index ca866e9d70..1a632e1953 100644
+index 7a8ed2938a..4f3c1020ab 100644
 --- a/src/gui/integration/FileActionsWindow.qml
 +++ b/src/gui/integration/FileActionsWindow.qml.in
 @@ -3,7 +3,7 @@
@@ -1576,6 +1618,37 @@ index ca866e9d70..1a632e1953 100644
                      }
  
                      background: Rectangle {
+diff --git a/src/gui/networkinformation.cpp b/src/gui/networkinformation.cpp
+index 43d4c05e76..f5d5ab46df 100644
+--- a/src/gui/networkinformation.cpp
++++ b/src/gui/networkinformation.cpp
+@@ -5,6 +5,8 @@
+ 
+ #include "networkinformation.h"
+ 
++#include "common/qtcompat.h"
++
+ #include <QLoggingCategory>
+ 
+ namespace OCC::NetworkInformation
+@@ -15,7 +17,7 @@ Q_LOGGING_CATEGORY(lcNetworkInformation, "nextcloud.gui.networkinformation", QtI
+ QNetworkInformation *loadBackend()
+ {
+     // Fails when a different backend is already loaded; instance() returns that one then.
+-    QNetworkInformation::loadDefaultBackend();
++    QNetworkInformationLoadDefaultBackend();
+ 
+     const auto networkInformation = QNetworkInformation::instance();
+     if (!networkInformation) {
+@@ -24,7 +26,7 @@ QNetworkInformation *loadBackend()
+     }
+ 
+     qCInfo(lcNetworkInformation) << "Using network information backend" << networkInformation->backendName() << "with features"
+-                                 << networkInformation->supportedFeatures();
++                                 << QNetworkInformationSupportedFeatures(networkInformation);
+     return networkInformation;
+ }
+ 
 diff --git a/src/gui/networksettings.cpp b/src/gui/networksettings.cpp
 index 715c2697e2..d5a14eafc8 100644
 --- a/src/gui/networksettings.cpp
@@ -1920,7 +1993,7 @@ index 361953572e..972c9ac746 100644
  /**
   * @brief Account-scoped presentation model for Nextcloud Unified Search.
 diff --git a/src/gui/settingsdialog.cpp b/src/gui/settingsdialog.cpp
-index 8a5fb5a6c3..6dbbe76d82 100644
+index d499d6f794..15f3252be1 100644
 --- a/src/gui/settingsdialog.cpp
 +++ b/src/gui/settingsdialog.cpp
 @@ -17,6 +17,7 @@
@@ -2220,7 +2293,7 @@ diff --git a/src/gui/sharing/ShareDetailsFrame.qml b/src/gui/sharing/ShareDetail
 similarity index 98%
 rename from src/gui/sharing/ShareDetailsFrame.qml
 rename to src/gui/sharing/ShareDetailsFrame.qml.in
-index 229338a052..871bf930dd 100644
+index 66a8b2fb74..4e4c0fbe38 100644
 --- a/src/gui/sharing/ShareDetailsFrame.qml
 +++ b/src/gui/sharing/ShareDetailsFrame.qml.in
 @@ -3,13 +3,14 @@
@@ -2240,7 +2313,7 @@ index 229338a052..871bf930dd 100644
  import "qrc:/qml/src/gui"
  import "qrc:/qml/src/gui/tray"
 diff --git a/src/gui/sharing/ShareDetailsPage.qml b/src/gui/sharing/ShareDetailsPage.qml
-index 9798c2f1bb..634a8b8033 100644
+index 8899789de6..ce1673a1eb 100644
 --- a/src/gui/sharing/ShareDetailsPage.qml
 +++ b/src/gui/sharing/ShareDetailsPage.qml
 @@ -8,6 +8,7 @@ import QtQuick.Layouts
@@ -2255,7 +2328,7 @@ diff --git a/src/gui/sharing/ShareDialog.qml b/src/gui/sharing/ShareDialog.qml.i
 similarity index 99%
 rename from src/gui/sharing/ShareDialog.qml
 rename to src/gui/sharing/ShareDialog.qml.in
-index 0f027ed0a0..30d3fc1488 100644
+index 3019068780..a78289e30c 100644
 --- a/src/gui/sharing/ShareDialog.qml
 +++ b/src/gui/sharing/ShareDialog.qml.in
 @@ -3,7 +3,7 @@
@@ -2902,7 +2975,7 @@ index dc2cfe6022..9eb7a4ad9a 100644
          msg += tr("Fingerprint (SHA1): <tt>%1</tt>").arg(sha1sum) + QL("<br/>");
      }
 diff --git a/src/gui/systray.cpp b/src/gui/systray.cpp
-index fc9d32674c..c8893f7eb3 100644
+index 7c0711ccf8..3f7210bd56 100644
 --- a/src/gui/systray.cpp
 +++ b/src/gui/systray.cpp
 @@ -47,6 +47,8 @@
@@ -2947,7 +3020,7 @@ index fc9d32674c..c8893f7eb3 100644
      const auto window = qobject_cast<QQuickWindow *>(createdObject);
      if (!window) {
          qCWarning(lcSystray) << "Search window resulted in creation of object that was not a window!";
-@@ -888,14 +891,14 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
+@@ -901,14 +904,14 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
          {"remotePath", remotePath},
      };
  
@@ -3935,10 +4008,10 @@ index 5710a25f15..ae28397838 100644
  #include "accountstate.h"
  #include "logger.h"
 diff --git a/test/testaccountsettings.cpp b/test/testaccountsettings.cpp
-index 190a58b0f9..95accbfa30 100644
+index 93f08a4ec9..82157e3d7a 100644
 --- a/test/testaccountsettings.cpp
 +++ b/test/testaccountsettings.cpp
-@@ -28,6 +28,8 @@
+@@ -29,6 +29,8 @@
  
  #include "accountsettings.h"
  
@@ -4021,10 +4094,10 @@ index 6462e62be7..0d8fe2b389 100644
  
  #ifdef HAVE_QHTTPSERVER
 diff --git a/test/testsharingdialog.cpp b/test/testsharingdialog.cpp
-index 48d9340ab3..33d0f68806 100644
+index 6f94863d9a..a0ab5fcced 100644
 --- a/test/testsharingdialog.cpp
 +++ b/test/testsharingdialog.cpp
-@@ -910,7 +910,9 @@ class TestSharingDialog : public QObject
+@@ -955,7 +955,9 @@ class TestSharingDialog : public QObject
          const auto effect = avatarObject->findChild<QObject *>(QStringLiteral("recipientAvatarEffect"));
          QVERIFY(effect);
          QVERIFY(effect->property("visible").toBool());
