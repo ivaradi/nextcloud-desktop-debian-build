@@ -914,7 +914,7 @@ index ff5e964ca1..668db13d16 100644
                  merged.defaults.insert(key, value);
              }
 diff --git a/src/gui/accountsettings.cpp b/src/gui/accountsettings.cpp
-index e5f56bdd2b..d43e3b47fa 100644
+index d18ddffd16..0f5645abdd 100644
 --- a/src/gui/accountsettings.cpp
 +++ b/src/gui/accountsettings.cpp
 @@ -10,6 +10,7 @@
@@ -923,8 +923,8 @@ index e5f56bdd2b..d43e3b47fa 100644
  #include "ui_accountsettings.h"
 +#include "common/qtcompat.h"
  
- #include "theme.h"
- #include "foldercreationdialog.h"
+ #include "account.h"
+ #include "accountmanager.h"
 diff --git a/src/gui/accountsetupfromcommandlinejob.cpp b/src/gui/accountsetupfromcommandlinejob.cpp
 index 11a7ad087e..97d3053bbd 100644
 --- a/src/gui/accountsetupfromcommandlinejob.cpp
@@ -1127,7 +1127,7 @@ index bc21faee16..465ebb62a7 100644
  #include <QJsonDocument>
  #include <QJsonObject>
 diff --git a/src/gui/advancedsettings.cpp b/src/gui/advancedsettings.cpp
-index 838dbdb0d6..1dccfeb3dd 100644
+index 9b985c2051..4d921f615d 100644
 --- a/src/gui/advancedsettings.cpp
 +++ b/src/gui/advancedsettings.cpp
 @@ -9,6 +9,7 @@
@@ -1165,7 +1165,7 @@ index 838dbdb0d6..1dccfeb3dd 100644
  } // namespace
  
  namespace OCC {
-@@ -439,6 +445,7 @@ void AdvancedSettings::pickDebugArchiveLocation(std::function<void(const QString
+@@ -437,6 +443,7 @@ void AdvancedSettings::pickDebugArchiveLocation(std::function<void(const QString
  
  void AdvancedSettings::slotCreateDebugArchive()
  {
@@ -1173,7 +1173,7 @@ index 838dbdb0d6..1dccfeb3dd 100644
      const QPointer<AdvancedSettings> settings(this);
      _debugArchiveLocationPicker([settings](const QString &destination) {
          if (!settings || destination.isEmpty() || !createDebugArchive(destination)) {
-@@ -449,6 +456,13 @@ void AdvancedSettings::slotCreateDebugArchive()
+@@ -447,6 +454,13 @@ void AdvancedSettings::slotCreateDebugArchive()
                                   tr("Debug Archive Created"),
                                   tr("Redact information deemed sensitive before sharing! Debug archive created at %1").arg(destination));
      });
@@ -1594,6 +1594,19 @@ index 81102ff000..716485424d 100644
  using namespace Qt::StringLiterals;
  
  namespace OCC
+diff --git a/src/gui/ignorelisteditor.cpp b/src/gui/ignorelisteditor.cpp
+index 665d4facb2..00b859f6b5 100644
+--- a/src/gui/ignorelisteditor.cpp
++++ b/src/gui/ignorelisteditor.cpp
+@@ -11,6 +11,8 @@
+ #include "ignorelisteditor.h"
+ #include "ui_ignorelisteditor.h"
+ 
++#include "common/qtcompat.h"
++
+ #include <QFile>
+ #include <QDir>
+ #include <QListWidget>
 diff --git a/src/gui/integration/FileActionsWindow.qml b/src/gui/integration/FileActionsWindow.qml.in
 similarity index 98%
 rename from src/gui/integration/FileActionsWindow.qml
@@ -4033,18 +4046,18 @@ index fa2b5bbe01..387cd111eb 100644
  #include "accountstate.h"
  #include "httplogger.h"
 diff --git a/test/testaccountsettings.cpp b/test/testaccountsettings.cpp
-index 93f08a4ec9..82157e3d7a 100644
+index 58ba8e8c93..35dd17962b 100644
 --- a/test/testaccountsettings.cpp
 +++ b/test/testaccountsettings.cpp
-@@ -29,6 +29,8 @@
- 
- #include "accountsettings.h"
+@@ -36,6 +36,8 @@
+ #include "ignorelisteditor.h"
+ #include "ignorelisttablewidget.h"
  
 +#include "common/qtcompat.h"
 +
  using namespace OCC;
+ using namespace Qt::StringLiterals;
  
- class TestAccountSettings : public QObject
 diff --git a/test/testactivitydata.cpp b/test/testactivitydata.cpp
 index 4bfaf2bb5a..a2c5237690 100644
 --- a/test/testactivitydata.cpp
