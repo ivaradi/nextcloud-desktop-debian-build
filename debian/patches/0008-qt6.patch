@@ -887,7 +887,7 @@ index ca1026e419..9252c314fb 100644
  
                  onClicked: {
 diff --git a/src/gui/accountmanager.cpp b/src/gui/accountmanager.cpp
-index ff5e964ca1..668db13d16 100644
+index 4eccc5bb31..ebd245a521 100644
 --- a/src/gui/accountmanager.cpp
 +++ b/src/gui/accountmanager.cpp
 @@ -12,6 +12,7 @@
@@ -898,7 +898,7 @@ index ff5e964ca1..668db13d16 100644
  #include "libsync/clientsideencryption.h"
  #include "libsync/configfile.h"
  #include "libsync/cookiejar.h"
-@@ -877,12 +878,12 @@ void AccountManager::updateServerManagedSettings()
+@@ -887,12 +888,12 @@ void AccountManager::updateServerManagedSettings()
          }
          const auto accountSettings = account->account()->serverManagedSettings();
          merged.schemaVersion = qMax(merged.schemaVersion, accountSettings.schemaVersion);
@@ -939,7 +939,7 @@ index 11a7ad087e..97d3053bbd 100644
  #include "accountstate.h"
  #include "common/filesystembase.h"
 diff --git a/src/gui/accountstate.cpp b/src/gui/accountstate.cpp
-index b7c066b00c..d5283e5d79 100644
+index 9411646365..a1f0cf814a 100644
 --- a/src/gui/accountstate.cpp
 +++ b/src/gui/accountstate.cpp
 @@ -18,6 +18,7 @@
@@ -1440,8 +1440,29 @@ index 1d21b33c3d..c26938b799 100644
                      }
                  }
              }
+diff --git a/src/gui/folder.cpp b/src/gui/folder.cpp
+index 1f17bfc465..a944f15794 100644
+--- a/src/gui/folder.cpp
++++ b/src/gui/folder.cpp
+@@ -4,6 +4,7 @@
+  * SPDX-License-Identifier: GPL-2.0-or-later
+  */
+ 
++#include "common/qtcompat.h"
+ #include "common/syncjournaldb.h"
+ #include "config.h"
+ 
+@@ -1016,7 +1017,7 @@ void Folder::removeFromSettings(AccountState *accountState, const QString &alias
+     auto settings = accountState->settings();
+     const auto key = FolderMan::escapeAlias(alias);
+     for (const auto group : {"Folders", "Multifolders", "FoldersWithPlaceholders"}) {
+-        settings->beginGroup(QLatin1StringView(group));
++        settings->beginGroup(QLatin1StringOrView(group));
+         settings->remove(key);
+         settings->endGroup();
+     }
 diff --git a/src/gui/folderman.cpp b/src/gui/folderman.cpp
-index 9111107e1e..4d77ccc7d2 100644
+index eed8358b13..48d6c6c85b 100644
 --- a/src/gui/folderman.cpp
 +++ b/src/gui/folderman.cpp
 @@ -16,6 +16,7 @@
@@ -1698,6 +1719,18 @@ index c9cfdef078..662d4218cd 100644
  #include "owncloudsetupwizard.h"
  
  #include "accountmanager.h"
+diff --git a/src/gui/remotewipe.cpp b/src/gui/remotewipe.cpp
+index 8860309e50..b6773e60b0 100644
+--- a/src/gui/remotewipe.cpp
++++ b/src/gui/remotewipe.cpp
+@@ -3,6 +3,7 @@
+  * SPDX-License-Identifier: GPL-2.0-or-later
+  */
+ 
++#include "common/qtcompat.h"
+ #include "remotewipe.h"
+ #include "folderman.h"
+ 
 diff --git a/src/gui/search/CMakeLists.txt b/src/gui/search/CMakeLists.txt
 index 369da1cf08..ea6b947c84 100644
 --- a/src/gui/search/CMakeLists.txt
@@ -2967,7 +3000,7 @@ index d38831e584..6fa90d9bfa 100644
  namespace OCC::Gui::Sharing
  {
 diff --git a/src/gui/socketapi/socketapi.cpp b/src/gui/socketapi/socketapi.cpp
-index 2b6688a15e..284a59f5e5 100644
+index bcee07f07c..5e92b19e8a 100644
 --- a/src/gui/socketapi/socketapi.cpp
 +++ b/src/gui/socketapi/socketapi.cpp
 @@ -17,6 +17,7 @@
@@ -3000,7 +3033,7 @@ index dc2cfe6022..9eb7a4ad9a 100644
          msg += tr("Fingerprint (SHA1): <tt>%1</tt>").arg(sha1sum) + QL("<br/>");
      }
 diff --git a/src/gui/systray.cpp b/src/gui/systray.cpp
-index 7c0711ccf8..3f7210bd56 100644
+index 8a9846bc5b..d4c31e51c9 100644
 --- a/src/gui/systray.cpp
 +++ b/src/gui/systray.cpp
 @@ -47,6 +47,8 @@
@@ -3020,7 +3053,7 @@ index 7c0711ccf8..3f7210bd56 100644
      _trayEngine->addImageProvider("avatars", new ImageProvider);
      _trayEngine->addImageProvider(QLatin1String("svgimage-custom-color"), new OCC::Ui::SvgImageProvider);
      _trayEngine->addImageProvider(QLatin1String("tray-image-provider"), new TrayImageProvider);
-@@ -426,11 +429,11 @@ void Systray::showSearchWindow(int userIndex)
+@@ -438,11 +441,11 @@ void Systray::showSearchWindow(int userIndex)
          return;
      }
  
@@ -3036,7 +3069,7 @@ index 7c0711ccf8..3f7210bd56 100644
          return;
      }
  
-@@ -442,7 +445,7 @@ void Systray::showSearchWindow(int userIndex)
+@@ -454,7 +457,7 @@ void Systray::showSearchWindow(int userIndex)
                      }},
          {"accountId", targetUserId},
      };
@@ -3045,7 +3078,7 @@ index 7c0711ccf8..3f7210bd56 100644
      const auto window = qobject_cast<QQuickWindow *>(createdObject);
      if (!window) {
          qCWarning(lcSystray) << "Search window resulted in creation of object that was not a window!";
-@@ -901,14 +904,14 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
+@@ -913,14 +916,14 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
          {"remotePath", remotePath},
      };
  
@@ -3140,7 +3173,7 @@ index bc14986d1f..0271059353 100644
  #include <QTimer>
  #include <QJsonDocument>
 diff --git a/src/gui/wizard/accountwizardcontroller.cpp b/src/gui/wizard/accountwizardcontroller.cpp
-index 70efd3014e..79b26c6136 100644
+index 75b637b11d..cfee75c471 100644
 --- a/src/gui/wizard/accountwizardcontroller.cpp
 +++ b/src/gui/wizard/accountwizardcontroller.cpp
 @@ -5,6 +5,8 @@
@@ -3152,7 +3185,7 @@ index 70efd3014e..79b26c6136 100644
  #include "account.h"
  #include "accountmanager.h"
  #include "clientproxy.h"
-@@ -2208,7 +2210,7 @@ bool AccountWizardController::checkDowngradeAdvised(QNetworkReply *reply) const
+@@ -2269,7 +2271,7 @@ bool AccountWizardController::checkDowngradeAdvised(QNetworkReply *reply) const
          break;
      }
  
@@ -3353,7 +3386,7 @@ index 4eb048a6ae..5717f050cd 100644
              qCInfo(lcAccessManager) << "Request has been sent with X-Request-ID" << requestId;
              return;
 diff --git a/src/libsync/account.cpp b/src/libsync/account.cpp
-index 21289fee37..90b73bf736 100644
+index c84cfa92d2..cd2bd7e8ce 100644
 --- a/src/libsync/account.cpp
 +++ b/src/libsync/account.cpp
 @@ -25,6 +25,7 @@
@@ -3364,7 +3397,7 @@ index 21289fee37..90b73bf736 100644
  #include "clientsideencryption.h"
  #include "ocsuserstatusconnector.h"
  
-@@ -1327,7 +1328,8 @@ void Account::listRemoteFolder(QPromise<OCC::PlaceholderCreateInfo> *promise, co
+@@ -1336,7 +1337,8 @@ void Account::listRemoteFolder(QPromise<OCC::PlaceholderCreateInfo> *promise, co
              return;
          }
  
@@ -4095,7 +4128,7 @@ index 8efa0fa87a..75cc923925 100644
  
  #include "account.h"
 diff --git a/test/testfolderman.cpp b/test/testfolderman.cpp
-index fc5e6b33e5..2a9e39b701 100644
+index 024b992a86..c7e5b7616e 100644
 --- a/test/testfolderman.cpp
 +++ b/test/testfolderman.cpp
 @@ -16,6 +16,7 @@
