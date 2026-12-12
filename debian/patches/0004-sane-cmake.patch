@@ -1,4 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
+<<<<<<< Updated upstream
 index e868995444..138a2b81fe 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
@@ -27,6 +28,12 @@ index e868995444..138a2b81fe 100644
  include(ECMSetupVersion)
  include(ECMQmlModule)
 @@ -140,10 +138,6 @@ include(GNUInstallDirs)
+=======
+index e868995444..4fd7661766 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -140,10 +140,6 @@ include(GNUInstallDirs)
+>>>>>>> Stashed changes
  include(DefineInstallationPaths)
  include(GenerateExportHeader)
  
@@ -37,7 +44,11 @@ index e868995444..138a2b81fe 100644
  add_definitions(
      -DQT_DISABLE_DEPRECATED_BEFORE=0x051200
      -DQT_DEPRECATED_WARNINGS
+<<<<<<< Updated upstream
 @@ -151,19 +145,6 @@ add_definitions(
+=======
+@@ -151,19 +147,6 @@ add_definitions(
+>>>>>>> Stashed changes
      -DQT_MESSAGELOGCONTEXT #enable function name and line number in debug output
  )
  
@@ -57,6 +68,7 @@ index e868995444..138a2b81fe 100644
  set(SYSCONFDIR ${SYSCONF_INSTALL_DIR})
  set(SHAREDIR ${CMAKE_INSTALL_FULL_DATADIR})
  
+<<<<<<< Updated upstream
 @@ -176,7 +157,7 @@ if(APPLE AND BUILD_OWNCLOUD_OSX_BUNDLE)
      add_definitions(-DBUILD_OWNCLOUD_OSX_BUNDLE)
  endif()
@@ -67,6 +79,9 @@ index e868995444..138a2b81fe 100644
  
  # this option removes Http authentication, keychain, shibboleth etc and is intended for
 @@ -289,7 +270,52 @@ if (NOT DEFINED APPLICATION_ICON_NAME)
+=======
+@@ -289,7 +272,51 @@ if (NOT DEFINED APPLICATION_ICON_NAME)
+>>>>>>> Stashed changes
      set(APPLICATION_ICON_NAME ${APPLICATION_SHORTNAME})
  endif()
  
