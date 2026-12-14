@@ -1441,7 +1441,7 @@ index 1d21b33c3d..c26938b799 100644
                  }
              }
 diff --git a/src/gui/folder.cpp b/src/gui/folder.cpp
-index 1f17bfc465..a944f15794 100644
+index a81fb4ec0d..369226d3d4 100644
 --- a/src/gui/folder.cpp
 +++ b/src/gui/folder.cpp
 @@ -4,6 +4,7 @@
@@ -3494,7 +3494,7 @@ index 73a10d4eb2..f0cab6c0cb 100644
      return decryptedAndUnGzipped;
  }
 diff --git a/src/libsync/discovery.cpp b/src/libsync/discovery.cpp
-index 075f56a900..db8a81b0b9 100644
+index ce11d34f5c..0f709e8182 100644
 --- a/src/libsync/discovery.cpp
 +++ b/src/libsync/discovery.cpp
 @@ -23,6 +23,7 @@
@@ -3926,7 +3926,7 @@ index c30564cfd3..ee25140553 100644
          if (policy != validKeys.cend() && policy->serverEnforceable && isServerKeyValueValid(key, value)) {
              serverSettings.enforced.insert(key, value);
 diff --git a/src/libsync/syncengine.cpp b/src/libsync/syncengine.cpp
-index 706536a323..47c1ec92eb 100644
+index 7cf41d5e5f..820384f635 100644
 --- a/src/libsync/syncengine.cpp
 +++ b/src/libsync/syncengine.cpp
 @@ -18,6 +18,7 @@
@@ -4116,17 +4116,17 @@ index 460c6f70cb..c735fd9706 100644
  #include "syncenginetestutils.h"
  
 diff --git a/test/testfolder.cpp b/test/testfolder.cpp
-index 8efa0fa87a..75cc923925 100644
+index 00bfc1723b..c74dd6d701 100644
 --- a/test/testfolder.cpp
 +++ b/test/testfolder.cpp
-@@ -12,6 +12,7 @@
+@@ -17,6 +17,7 @@
  
  #include "accountstate.h"
  #include "common/vfs.h"
 +#include "common/qtcompat.h"
+ #include "csync/csync_exclude.h"
  #include "folder.h"
  
- #include "account.h"
 diff --git a/test/testfolderman.cpp b/test/testfolderman.cpp
 index 024b992a86..c7e5b7616e 100644
 --- a/test/testfolderman.cpp
