@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index dc3f506837..138a2b81fe 100644
+index 21ce7190dd..abdb018950 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -30,7 +30,7 @@ set(BIN_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
@@ -650,7 +650,7 @@ index 0000000000..5d81a7503c
 +//-----------------------------------------------------------------------------
 +//-----------------------------------------------------------------------------
 diff --git a/src/common/syncjournaldb.cpp b/src/common/syncjournaldb.cpp
-index 04d2440c74..3be883c46a 100644
+index dced5a9bde..4027581a9c 100644
 --- a/src/common/syncjournaldb.cpp
 +++ b/src/common/syncjournaldb.cpp
 @@ -28,6 +28,8 @@
@@ -3000,17 +3000,17 @@ index d38831e584..6fa90d9bfa 100644
  namespace OCC::Gui::Sharing
  {
 diff --git a/src/gui/socketapi/socketapi.cpp b/src/gui/socketapi/socketapi.cpp
-index bcee07f07c..5e92b19e8a 100644
+index b3ea2faf14..318120d541 100644
 --- a/src/gui/socketapi/socketapi.cpp
 +++ b/src/gui/socketapi/socketapi.cpp
-@@ -17,6 +17,7 @@
- #include "encryptfolderjob.h"
- #include "theme.h"
- #include "common/syncjournalfilerecord.h"
+@@ -9,6 +9,7 @@
+ 
+ #include "conflictsolver.h"
+ 
 +#include "common/qtcompat.h"
- #include "syncengine.h"
- #include "syncfileitem.h"
- #include "filesystem.h"
+ #include "account.h"
+ #include "accountmanager.h"
+ #include "accountstate.h"
 diff --git a/src/gui/sslerrordialog.cpp b/src/gui/sslerrordialog.cpp
 index dc2cfe6022..9eb7a4ad9a 100644
 --- a/src/gui/sslerrordialog.cpp
@@ -3136,7 +3136,7 @@ index 27211bb56d..e3c7d3ebc3 100644
  
  using namespace Qt::StringLiterals;
 diff --git a/src/gui/tray/usermodel.cpp b/src/gui/tray/usermodel.cpp
-index fd0809815e..6486d8b9d8 100644
+index 3f865e4c6d..a4df9ff85f 100644
 --- a/src/gui/tray/usermodel.cpp
 +++ b/src/gui/tray/usermodel.cpp
 @@ -25,6 +25,7 @@
@@ -3494,7 +3494,7 @@ index 73a10d4eb2..f0cab6c0cb 100644
      return decryptedAndUnGzipped;
  }
 diff --git a/src/libsync/discovery.cpp b/src/libsync/discovery.cpp
-index ce11d34f5c..0f709e8182 100644
+index 3c12ed9ff4..093fdc061f 100644
 --- a/src/libsync/discovery.cpp
 +++ b/src/libsync/discovery.cpp
 @@ -23,6 +23,7 @@
@@ -3573,7 +3573,7 @@ index 883ba53999..3b130164a2 100644
 \ No newline at end of file
 +#include "moc_foldermetadata.cpp"
 diff --git a/src/libsync/httplogger.cpp b/src/libsync/httplogger.cpp
-index b8f4028d30..7db13d699a 100644
+index c932493d3b..73842784aa 100644
 --- a/src/libsync/httplogger.cpp
 +++ b/src/libsync/httplogger.cpp
 @@ -9,6 +9,8 @@
@@ -4128,7 +4128,7 @@ index 00bfc1723b..c74dd6d701 100644
  #include "folder.h"
  
 diff --git a/test/testfolderman.cpp b/test/testfolderman.cpp
-index 024b992a86..c7e5b7616e 100644
+index ead33b3c23..1260814303 100644
 --- a/test/testfolderman.cpp
 +++ b/test/testfolderman.cpp
 @@ -16,6 +16,7 @@
@@ -4180,7 +4180,7 @@ index 6f94863d9a..a0ab5fcced 100644
          QVERIFY(mask);
          QCOMPARE(effect->property("maskSource").value<QObject *>(), mask);
 diff --git a/test/testsyncengine.cpp b/test/testsyncengine.cpp
-index 2e46874e2f..6d9aa56414 100644
+index 0ac03da9c4..5743eae1ea 100644
 --- a/test/testsyncengine.cpp
 +++ b/test/testsyncengine.cpp
 @@ -18,6 +18,7 @@
@@ -4192,7 +4192,7 @@ index 2e46874e2f..6d9aa56414 100644
  #include <QFile>
  #include <QtTest>
 diff --git a/test/testsyncjournaldb.cpp b/test/testsyncjournaldb.cpp
-index af77779f7f..ac5e8255bc 100644
+index 48c8d266af..51a1b23b6b 100644
 --- a/test/testsyncjournaldb.cpp
 +++ b/test/testsyncjournaldb.cpp
 @@ -15,6 +15,7 @@
