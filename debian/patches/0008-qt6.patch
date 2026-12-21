@@ -3000,7 +3000,7 @@ index d38831e584..6fa90d9bfa 100644
  namespace OCC::Gui::Sharing
  {
 diff --git a/src/gui/socketapi/socketapi.cpp b/src/gui/socketapi/socketapi.cpp
-index b3ea2faf14..318120d541 100644
+index efb29ba343..35eb1f61ac 100644
 --- a/src/gui/socketapi/socketapi.cpp
 +++ b/src/gui/socketapi/socketapi.cpp
 @@ -9,6 +9,7 @@
@@ -3173,7 +3173,7 @@ index 4f8268a681..cd60910075 100644
  #include <QTimer>
  #include <QJsonDocument>
 diff --git a/src/gui/wizard/accountwizardcontroller.cpp b/src/gui/wizard/accountwizardcontroller.cpp
-index 75b637b11d..cfee75c471 100644
+index 82632132fe..fe87103356 100644
 --- a/src/gui/wizard/accountwizardcontroller.cpp
 +++ b/src/gui/wizard/accountwizardcontroller.cpp
 @@ -5,6 +5,8 @@
@@ -3185,7 +3185,7 @@ index 75b637b11d..cfee75c471 100644
  #include "account.h"
  #include "accountmanager.h"
  #include "clientproxy.h"
-@@ -2269,7 +2271,7 @@ bool AccountWizardController::checkDowngradeAdvised(QNetworkReply *reply) const
+@@ -2279,7 +2281,7 @@ bool AccountWizardController::checkDowngradeAdvised(QNetworkReply *reply) const
          break;
      }
  
@@ -4128,7 +4128,7 @@ index 00bfc1723b..c74dd6d701 100644
  #include "folder.h"
  
 diff --git a/test/testfolderman.cpp b/test/testfolderman.cpp
-index ead33b3c23..1260814303 100644
+index 73b63811d7..2ace3926c9 100644
 --- a/test/testfolderman.cpp
 +++ b/test/testfolderman.cpp
 @@ -16,6 +16,7 @@
