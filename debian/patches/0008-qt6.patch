@@ -1417,6 +1417,18 @@ index 0000000000..3af9d5c90e
 +
 +@QML_NC_CONTEXT_MENU_TEXT_FIELD@
 +}
+diff --git a/src/gui/creds/flow2auth.cpp b/src/gui/creds/flow2auth.cpp
+index ffb7cc0e24..c96d3c2dac 100644
+--- a/src/gui/creds/flow2auth.cpp
++++ b/src/gui/creds/flow2auth.cpp
+@@ -12,6 +12,7 @@
+ #include "guiutility.h"
+ #include "networkjobs.h"
+ #include "theme.h"
++#include "common/qtcompat.h"
+ 
+ #include <QDesktopServices>
+ #include <QApplication>
 diff --git a/src/gui/filedetails/FileDetailsPage.qml b/src/gui/filedetails/FileDetailsPage.qml
 index 1d21b33c3d..c26938b799 100644
 --- a/src/gui/filedetails/FileDetailsPage.qml
