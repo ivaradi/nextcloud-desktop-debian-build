@@ -3045,7 +3045,7 @@ index dc2cfe6022..9eb7a4ad9a 100644
          msg += tr("Fingerprint (SHA1): <tt>%1</tt>").arg(sha1sum) + QL("<br/>");
      }
 diff --git a/src/gui/systray.cpp b/src/gui/systray.cpp
-index 8a9846bc5b..d4c31e51c9 100644
+index ef5d15077b..c61cf6d91b 100644
 --- a/src/gui/systray.cpp
 +++ b/src/gui/systray.cpp
 @@ -47,6 +47,8 @@
@@ -3056,8 +3056,8 @@ index 8a9846bc5b..d4c31e51c9 100644
 +
  using namespace Qt::StringLiterals;
  
- namespace OCC {
-@@ -133,6 +135,7 @@ void Systray::createTrayEngine()
+ namespace OCC
+@@ -135,6 +137,7 @@ void Systray::createTrayEngine()
  
      _trayEngine->addImportPath(QCoreApplication::applicationDirPath() + "/qml");
      _trayEngine->addImportPath("qrc:/qml/theme");
@@ -3065,7 +3065,7 @@ index 8a9846bc5b..d4c31e51c9 100644
      _trayEngine->addImageProvider("avatars", new ImageProvider);
      _trayEngine->addImageProvider(QLatin1String("svgimage-custom-color"), new OCC::Ui::SvgImageProvider);
      _trayEngine->addImageProvider(QLatin1String("tray-image-provider"), new TrayImageProvider);
-@@ -438,11 +441,11 @@ void Systray::showSearchWindow(int userIndex)
+@@ -419,11 +422,11 @@ void Systray::showSearchWindow(int userIndex)
          return;
      }
  
@@ -3081,8 +3081,8 @@ index 8a9846bc5b..d4c31e51c9 100644
          return;
      }
  
-@@ -454,7 +457,7 @@ void Systray::showSearchWindow(int userIndex)
-                     }},
+@@ -436,7 +439,7 @@ void Systray::showSearchWindow(int userIndex)
+          }},
          {"accountId", targetUserId},
      };
 -    const auto createdObject = searchWindowComponent.createWithInitialProperties(initialProperties);
@@ -3090,7 +3090,7 @@ index 8a9846bc5b..d4c31e51c9 100644
      const auto window = qobject_cast<QQuickWindow *>(createdObject);
      if (!window) {
          qCWarning(lcSystray) << "Search window resulted in creation of object that was not a window!";
-@@ -913,14 +916,14 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
+@@ -871,15 +874,15 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
          {"remotePath", remotePath},
      };
  
@@ -3105,10 +3105,12 @@ index 8a9846bc5b..d4c31e51c9 100644
      }
  
 -    const auto createdDialog = fileDetailsDialog.createWithInitialProperties(initialProperties);
+-    const auto dialog = qobject_cast<QQuickWindow *>(createdDialog);
 +    const auto createdDialog = fileDetailsDialog->createWithInitialProperties(initialProperties);
-     const auto dialog = qobject_cast<QQuickWindow*>(createdDialog);
++    const auto dialog = qobject_cast<QQuickWindow*>(createdDialog);
  
      if (!dialog) {
+         qCWarning(lcSystray) << "Unified sharing dialog resulted in creation of object that was not a window!";
 diff --git a/src/gui/tray/AutoSizingMenu.qml b/src/gui/tray/AutoSizingMenu.qml
 index 835bcaa1bd..6cc3a09440 100644
 --- a/src/gui/tray/AutoSizingMenu.qml
@@ -3160,7 +3162,7 @@ index 3f865e4c6d..a4df9ff85f 100644
  #ifdef BUILD_FILE_PROVIDER_MODULE
  #include "gui/macOS/fileprovider.h"
 diff --git a/src/gui/trayaccountpopup_qt.cpp b/src/gui/trayaccountpopup_qt.cpp
-index 1589416254..e9d147771b 100644
+index 525a028fe2..41d3589a8f 100644
 --- a/src/gui/trayaccountpopup_qt.cpp
 +++ b/src/gui/trayaccountpopup_qt.cpp
 @@ -5,6 +5,8 @@
@@ -3805,7 +3807,7 @@ index b901cd24ea..8963aeadb1 100644
  #include <QDir>
  #include <QRegularExpression>
 diff --git a/src/libsync/networkjobs.cpp b/src/libsync/networkjobs.cpp
-index 862f914f4f..603ca101be 100644
+index b298fa1fac..d81c77f1d1 100644
 --- a/src/libsync/networkjobs.cpp
 +++ b/src/libsync/networkjobs.cpp
 @@ -10,6 +10,7 @@
@@ -3816,7 +3818,7 @@ index 862f914f4f..603ca101be 100644
  
  #include "creds/abstractcredentials.h"
  #include "creds/httpcredentials.h"
-@@ -814,7 +815,7 @@ bool PropfindJob::finished()
+@@ -815,7 +816,7 @@ bool PropfindJob::finished()
          // Parse DAV response
          auto domDocument = QDomDocument();
  
