@@ -1417,6 +1417,18 @@ index 0000000000..3af9d5c90e
 +
 +@QML_NC_CONTEXT_MENU_TEXT_FIELD@
 +}
+diff --git a/src/gui/connectionvalidator.cpp b/src/gui/connectionvalidator.cpp
+index 9e0de74d92..24d47982d8 100644
+--- a/src/gui/connectionvalidator.cpp
++++ b/src/gui/connectionvalidator.cpp
+@@ -21,6 +21,7 @@
+ #include "localnetworkpermission.h"
+ #include <creds/abstractcredentials.h>
+ #include "systray.h"
++#include "common/qtcompat.h"
+ 
+ namespace OCC {
+ 
 diff --git a/src/gui/creds/flow2auth.cpp b/src/gui/creds/flow2auth.cpp
 index ffb7cc0e24..c96d3c2dac 100644
 --- a/src/gui/creds/flow2auth.cpp
@@ -3045,7 +3057,7 @@ index dc2cfe6022..9eb7a4ad9a 100644
          msg += tr("Fingerprint (SHA1): <tt>%1</tt>").arg(sha1sum) + QL("<br/>");
      }
 diff --git a/src/gui/systray.cpp b/src/gui/systray.cpp
-index ef5d15077b..c61cf6d91b 100644
+index a0d03247fe..9202f3bcd0 100644
 --- a/src/gui/systray.cpp
 +++ b/src/gui/systray.cpp
 @@ -47,6 +47,8 @@
@@ -3065,7 +3077,7 @@ index ef5d15077b..c61cf6d91b 100644
      _trayEngine->addImageProvider("avatars", new ImageProvider);
      _trayEngine->addImageProvider(QLatin1String("svgimage-custom-color"), new OCC::Ui::SvgImageProvider);
      _trayEngine->addImageProvider(QLatin1String("tray-image-provider"), new TrayImageProvider);
-@@ -419,11 +422,11 @@ void Systray::showSearchWindow(int userIndex)
+@@ -422,11 +425,11 @@ void Systray::showSearchWindow(int userIndex)
          return;
      }
  
@@ -3081,7 +3093,7 @@ index ef5d15077b..c61cf6d91b 100644
          return;
      }
  
-@@ -436,7 +439,7 @@ void Systray::showSearchWindow(int userIndex)
+@@ -439,7 +442,7 @@ void Systray::showSearchWindow(int userIndex)
           }},
          {"accountId", targetUserId},
      };
@@ -3090,7 +3102,7 @@ index ef5d15077b..c61cf6d91b 100644
      const auto window = qobject_cast<QQuickWindow *>(createdObject);
      if (!window) {
          qCWarning(lcSystray) << "Search window resulted in creation of object that was not a window!";
-@@ -871,15 +874,15 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
+@@ -874,15 +877,15 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
          {"remotePath", remotePath},
      };
  
@@ -3807,7 +3819,7 @@ index b901cd24ea..8963aeadb1 100644
  #include <QDir>
  #include <QRegularExpression>
 diff --git a/src/libsync/networkjobs.cpp b/src/libsync/networkjobs.cpp
-index 862f914f4f..603ca101be 100644
+index 108bcf9352..5a15cac6a0 100644
 --- a/src/libsync/networkjobs.cpp
 +++ b/src/libsync/networkjobs.cpp
 @@ -10,6 +10,7 @@
@@ -3818,11 +3830,14 @@ index 862f914f4f..603ca101be 100644
  
  #include "creds/abstractcredentials.h"
  #include "creds/httpcredentials.h"
-@@ -814,7 +815,7 @@ bool PropfindJob::finished()
-         // Parse DAV response
-         auto domDocument = QDomDocument();
+@@ -811,7 +812,10 @@ bool PropfindJob::finished()
+     const auto http_result_code = reply()->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
  
--        if (const auto res = domDocument.setContent(reply(), QDomDocument::ParseOption::UseNamespaceProcessing); !res) {
+     if (http_result_code == 207) {
+-        if (const auto res = _response.setContent(reply(), QDomDocument::ParseOption::UseNamespaceProcessing); !res) {
++        // Parse DAV response
++        auto domDocument = QDomDocument();
++
 +        if (const auto res = QDomDocumentSetContentsUseNamespaceProcessing(domDocument, reply()); !res) {
              qCWarning(lcPropfindJob) << "XML parser error: " << res.errorMessage << res.errorLine << res.errorColumn;
              Q_EMIT finishedWithError(reply());
@@ -4093,7 +4108,7 @@ index fa2b5bbe01..387cd111eb 100644
  #include "accountstate.h"
  #include "httplogger.h"
 diff --git a/test/testaccountsettings.cpp b/test/testaccountsettings.cpp
-index 58ba8e8c93..35dd17962b 100644
+index 7f85e65530..c524896d72 100644
 --- a/test/testaccountsettings.cpp
 +++ b/test/testaccountsettings.cpp
 @@ -36,6 +36,8 @@
@@ -4194,7 +4209,7 @@ index 6f94863d9a..a0ab5fcced 100644
          QVERIFY(mask);
          QCOMPARE(effect->property("maskSource").value<QObject *>(), mask);
 diff --git a/test/testsyncengine.cpp b/test/testsyncengine.cpp
-index 0ac03da9c4..5743eae1ea 100644
+index 80f1ff88c9..7b6fdf8c19 100644
 --- a/test/testsyncengine.cpp
 +++ b/test/testsyncengine.cpp
 @@ -18,6 +18,7 @@
