@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 21ce7190dd..abdb018950 100644
+index 6f196a113f..131872bdcd 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -30,7 +30,7 @@ set(BIN_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+@@ -27,7 +27,7 @@ set(BIN_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
  include(${CMAKE_SOURCE_DIR}/NEXTCLOUD.cmake)
  
  set(QT_VERSION_MAJOR "6")
@@ -11,7 +11,7 @@ index 21ce7190dd..abdb018950 100644
  
  # CfAPI Shell Extensions
  set( CFAPI_SHELL_EXTENSIONS_LIB_NAME CfApiShellExtensions )
-@@ -86,13 +86,11 @@ endif()
+@@ -83,13 +83,11 @@ endif()
  
  set(APPLE_SUPPRESS_X11_WARNING ON)
  
@@ -26,7 +26,7 @@ index 21ce7190dd..abdb018950 100644
  include(ECMMarkNonGuiExecutable)
  include(ECMSetupVersion)
  include(ECMQmlModule)
-@@ -159,7 +157,7 @@ if(APPLE AND BUILD_OWNCLOUD_OSX_BUNDLE)
+@@ -177,7 +175,7 @@ if(APPLE AND BUILD_OWNCLOUD_OSX_BUNDLE)
      add_definitions(-DBUILD_OWNCLOUD_OSX_BUNDLE)
  endif()
  
@@ -92,10 +92,10 @@ index 0000000000..ccded5d62e
 +#include "qtcompat.h"
 diff --git a/src/common/qtcompat.h b/src/common/qtcompat.h
 new file mode 100644
-index 0000000000..5d81a7503c
+index 0000000000..5fce338fc8
 --- /dev/null
 +++ b/src/common/qtcompat.h
-@@ -0,0 +1,553 @@
+@@ -0,0 +1,565 @@
 +
 +#pragma once
 +
@@ -580,7 +580,7 @@ index 0000000000..5d81a7503c
 +
 +//-----------------------------------------------------------------------------
 +
-+// QMap::asKeyValueRange() was introduced in Qt 6.4.
++// QMap::asKeyValueRange() and QHash::asKeyValueRange() were introduced in Qt 6.4.
 +#if QT_VERSION>=QT_VERSION_CHECK(6, 4, 0)
 +template <typename Map>
 +inline auto asKeyValueRange(const Map &map)
@@ -588,6 +588,7 @@ index 0000000000..5d81a7503c
 +    return map.asKeyValueRange();
 +}
 +#else
++#include <QHash>
 +#include <QList>
 +#include <QMap>
 +#include <utility>
@@ -598,6 +599,17 @@ index 0000000000..5d81a7503c
 +    QList<std::pair<Key, T>> result;
 +    result.reserve(map.size());
 +    for (auto it = map.constBegin(); it != map.constEnd(); ++it) {
++        result.append(std::make_pair(it.key(), it.value()));
++    }
++    return result;
++}
++
++template <typename Key, typename T>
++inline QList<std::pair<Key, T>> asKeyValueRange(const QHash<Key, T> &hash)
++{
++    QList<std::pair<Key, T>> result;
++    result.reserve(hash.size());
++    for (auto it = hash.constBegin(); it != hash.constEnd(); ++it) {
 +        result.append(std::make_pair(it.key(), it.value()));
 +    }
 +    return result;
@@ -697,7 +709,7 @@ index a48d341c2e..09577a4eee 100644
              continue;
          }
 diff --git a/src/gui/CMakeLists.txt b/src/gui/CMakeLists.txt
-index 094bc59036..d712d000ca 100644
+index cf24530caf..dbc59f7d3b 100644
 --- a/src/gui/CMakeLists.txt
 +++ b/src/gui/CMakeLists.txt
 @@ -5,7 +5,7 @@ project(gui)
@@ -709,7 +721,7 @@ index 094bc59036..d712d000ca 100644
  find_package(KF6GuiAddons)
  
  if(CMAKE_BUILD_TYPE MATCHES Debug)
-@@ -292,6 +292,12 @@ IF(BUILD_UPDATER)
+@@ -293,6 +293,12 @@ IF(BUILD_UPDATER)
      )
  endif()
  
@@ -722,7 +734,7 @@ index 094bc59036..d712d000ca 100644
  add_subdirectory(search)
  add_subdirectory(sharing)
  include(assistant/CMakeLists.txt)
-@@ -649,10 +655,17 @@ target_link_libraries(nextcloudCore
+@@ -650,10 +656,17 @@ target_link_libraries(nextcloudCore
    Qt::Quick
    Qt::QuickControls2
    Qt::QuickWidgets
@@ -741,7 +753,7 @@ index 094bc59036..d712d000ca 100644
  if(KF6GuiAddons_FOUND)
    target_link_libraries(nextcloudCore
      PUBLIC
-@@ -965,3 +978,120 @@ if(NOT BUILD_OWNCLOUD_OSX_BUNDLE AND NOT WIN32)
+@@ -966,3 +979,120 @@ if(NOT BUILD_OWNCLOUD_OSX_BUNDLE AND NOT WIN32)
  endif()
  
  configure_file(configgui.h.in ${CMAKE_CURRENT_BINARY_DIR}/configgui.h)
@@ -963,7 +975,7 @@ index 347f5f2865..7e7da48870 100644
  using namespace Qt::StringLiterals;
  
 diff --git a/src/gui/activity/activitylistmodel.cpp b/src/gui/activity/activitylistmodel.cpp
-index c1d0151db4..22dab2fed7 100644
+index b2930371a5..1845f4949d 100644
 --- a/src/gui/activity/activitylistmodel.cpp
 +++ b/src/gui/activity/activitylistmodel.cpp
 @@ -19,6 +19,7 @@
@@ -1010,7 +1022,7 @@ index 5e6d16afd1..f55d2173c6 100644
  
      display: Button.IconOnly
 diff --git a/src/gui/activity/qml/ActivityItem.qml b/src/gui/activity/qml/ActivityItem.qml
-index 34d5176bb5..85f97b4a97 100644
+index 8fb1259f3a..fbd4cbf00c 100644
 --- a/src/gui/activity/qml/ActivityItem.qml
 +++ b/src/gui/activity/qml/ActivityItem.qml
 @@ -12,6 +12,9 @@ import Style
@@ -1023,7 +1035,7 @@ index 34d5176bb5..85f97b4a97 100644
      property Flickable flickable
  
      property int iconSize: Style.trayListItemIconSize
-@@ -33,9 +36,17 @@ ItemDelegate {
+@@ -34,9 +37,17 @@ ItemDelegate {
      Accessible.onPressAction: root.clicked()
  
      ToolTip {
@@ -1042,7 +1054,7 @@ index 34d5176bb5..85f97b4a97 100644
      }
  
      // TODO: the current style does not support customization of this control
-@@ -49,7 +60,6 @@ ItemDelegate {
+@@ -51,7 +62,6 @@ ItemDelegate {
  
              Layout.fillWidth: true
              Layout.minimumHeight: Style.minActivityHeight
@@ -1051,19 +1063,21 @@ index 34d5176bb5..85f97b4a97 100644
              showDismissButton: model.isDismissable
  
 diff --git a/src/gui/activity/qml/ActivityItemContent.qml b/src/gui/activity/qml/ActivityItemContent.qml
-index 253c164e7c..f7c6eb0ae1 100644
+index bb94e7d649..04e72777e6 100644
 --- a/src/gui/activity/qml/ActivityItemContent.qml
 +++ b/src/gui/activity/qml/ActivityItemContent.qml
-@@ -15,7 +15,7 @@ import "../../tray"
+@@ -15,8 +15,8 @@ import "../../tray"
  RowLayout {
      id: root
  
 -    required property color adaptiveTextColor
+-    required property color secondaryTextColor
 +    property color adaptiveTextColor
++    property color secondaryTextColor
  
      property variant activityData: {{}}
  
-@@ -126,8 +126,6 @@ RowLayout {
+@@ -127,8 +127,6 @@ RowLayout {
  
          Layout.fillHeight: true
          Layout.fillWidth: true
@@ -1072,7 +1086,7 @@ index 253c164e7c..f7c6eb0ae1 100644
  
          spacing: Style.smallSpacing
  
-@@ -199,9 +197,17 @@ RowLayout {
+@@ -200,9 +198,17 @@ RowLayout {
                      display: Button.IconOnly
  
                      ToolTip {
@@ -1114,6 +1128,27 @@ index 049a6da2eb..50c2fd68b1 100644
          }
      }
  }
+diff --git a/src/gui/activity/syncconflicttracker.cpp b/src/gui/activity/syncconflicttracker.cpp
+index 0211b0a1e1..9ca01f7050 100644
+--- a/src/gui/activity/syncconflicttracker.cpp
++++ b/src/gui/activity/syncconflicttracker.cpp
+@@ -8,6 +8,7 @@
+ #include "account.h"
+ #include "accountstate.h"
+ #include "activitylistmodel.h"
++#include "common/qtcompat.h"
+ #include "folderman.h"
+ #include "progressdispatcher.h"
+ #include "syncengine.h"
+@@ -109,7 +110,7 @@ void SyncConflictTracker::updateReport()
+     }
+     auto serverErrorsResolvedAt = std::numeric_limits<quint64>::max();
+     const auto &folders = FolderMan::instance()->map();
+-    for (const auto &[alias, state] : std::as_const(_folders).asKeyValueRange()) {
++    for (const auto &[alias, state] : asKeyValueRange(_folders)) {
+         const auto *folder = folders.value(alias);
+         if (!state.inventoryKnown || !folder || folder->syncEngine().isSyncRunning()) {
+             return;
 diff --git a/src/gui/activity/talkreply.cpp b/src/gui/activity/talkreply.cpp
 index bc21faee16..465ebb62a7 100644
 --- a/src/gui/activity/talkreply.cpp
@@ -1127,7 +1162,7 @@ index bc21faee16..465ebb62a7 100644
  #include <QJsonDocument>
  #include <QJsonObject>
 diff --git a/src/gui/advancedsettings.cpp b/src/gui/advancedsettings.cpp
-index 9b985c2051..4d921f615d 100644
+index c51ea74220..ae7bb9e703 100644
 --- a/src/gui/advancedsettings.cpp
 +++ b/src/gui/advancedsettings.cpp
 @@ -9,6 +9,7 @@
@@ -1148,7 +1183,7 @@ index 9b985c2051..4d921f615d 100644
  
  #include <QAbstractButton>
  #include <QDebug>
-@@ -129,6 +132,7 @@ QVector<ZipEntry> createDebugArchiveFileList()
+@@ -117,6 +120,7 @@ QVector<ZipEntry> createDebugArchiveFileList()
      return list;
  }
  
@@ -1156,7 +1191,7 @@ index 9b985c2051..4d921f615d 100644
  bool createDebugArchive(const QString &filename)
  {
      auto entries = createDebugArchiveFileList();
-@@ -209,6 +213,8 @@ bool createDebugArchive(const QString &filename)
+@@ -197,6 +201,8 @@ bool createDebugArchive(const QString &filename)
      return true;
  }
  
@@ -1165,7 +1200,7 @@ index 9b985c2051..4d921f615d 100644
  } // namespace
  
  namespace OCC {
-@@ -437,6 +443,7 @@ void AdvancedSettings::pickDebugArchiveLocation(std::function<void(const QString
+@@ -425,6 +431,7 @@ void AdvancedSettings::pickDebugArchiveLocation(std::function<void(const QString
  
  void AdvancedSettings::slotCreateDebugArchive()
  {
@@ -1173,7 +1208,7 @@ index 9b985c2051..4d921f615d 100644
      const QPointer<AdvancedSettings> settings(this);
      _debugArchiveLocationPicker([settings](const QString &destination) {
          if (!settings || destination.isEmpty() || !createDebugArchive(destination)) {
-@@ -447,6 +454,13 @@ void AdvancedSettings::slotCreateDebugArchive()
+@@ -435,6 +442,13 @@ void AdvancedSettings::slotCreateDebugArchive()
                                   tr("Debug Archive Created"),
                                   tr("Redact information deemed sensitive before sharing! Debug archive created at %1").arg(destination));
      });
@@ -1188,7 +1223,7 @@ index 9b985c2051..4d921f615d 100644
  
  void AdvancedSettings::slotRemotePollIntervalChanged(int seconds)
 diff --git a/src/gui/application.cpp b/src/gui/application.cpp
-index 430cf0e85a..58504c0ae9 100644
+index 682098431f..73b6b3ae19 100644
 --- a/src/gui/application.cpp
 +++ b/src/gui/application.cpp
 @@ -33,6 +33,7 @@
@@ -1199,7 +1234,7 @@ index 430cf0e85a..58504c0ae9 100644
  
  #include "config.h"
  #include "settings/managedsettingsschema.h"
-@@ -1372,7 +1373,7 @@ void Application::setupTranslations()
+@@ -1341,7 +1342,7 @@ void Application::setupTranslations()
      qCInfo(lcApplication) << "System UI languages are:" << QLocale::system().uiLanguages();
      auto choosenLanguage = enforcedLanguage();
      if (choosenLanguage.isEmpty()) {
@@ -1442,28 +1477,40 @@ index ffb7cc0e24..c96d3c2dac 100644
  #include <QDesktopServices>
  #include <QApplication>
 diff --git a/src/gui/filedetails/FileDetailsPage.qml b/src/gui/filedetails/FileDetailsPage.qml
-index 1d21b33c3d..c26938b799 100644
+index 585a7e12eb..796305f7b1 100644
 --- a/src/gui/filedetails/FileDetailsPage.qml
 +++ b/src/gui/filedetails/FileDetailsPage.qml
-@@ -196,9 +196,17 @@ Page {
-                     }
+@@ -160,9 +160,17 @@ Page {
+                         }
  
-                     ToolTip {
--                        popupType: Qt.platform.os === "windows" ? Popup.Item : Popup.Native
-+                        id: overflowTagToolTip
+                         ToolTip {
+-                            popupType: Qt.platform.os === "windows" ? Popup.Item : Popup.Native
++                            id: fileTagToolTip
 +
-                         visible: hoverHandler.hovered
-                         text: tagRepeater.fileTagModel.overflowTagsString
+                             visible: hoverHandler.hovered
+                             text: tagRepeater.fileTagModel?.overflowTagsString ?? ""
 +
-+                        Binding {
-+                            target: overflowTagToolTip
-+                            property: "popupType"
-+                            value: Qt.platform.os === "windows" ? Popup.Item : Popup.Native
-+                            when: overflowTagToolTip.hasOwnProperty("popupType")
-+                        }
++                            Binding {
++                                target: fileTagToolTip
++                                property: "popupType"
++                                value: Qt.platform.os === "windows" ? Popup.Item : Popup.Native
++                                when: fileTagToolTip.hasOwnProperty("popupType")
++                            }
+                         }
                      }
                  }
-             }
+diff --git a/src/gui/filedetails/filedetails.cpp b/src/gui/filedetails/filedetails.cpp
+index 6cae88ef35..234030120f 100644
+--- a/src/gui/filedetails/filedetails.cpp
++++ b/src/gui/filedetails/filedetails.cpp
+@@ -6,6 +6,7 @@
+ #include <QDateTime>
+ 
+ #include "accountstate.h"
++#include "common/qtcompat.h"
+ #include "filedetails.h"
+ #include "folderman.h"
+ #include "syncengine.h"
 diff --git a/src/gui/folder.cpp b/src/gui/folder.cpp
 index a81fb4ec0d..369226d3d4 100644
 --- a/src/gui/folder.cpp
@@ -2075,7 +2122,7 @@ index 361953572e..972c9ac746 100644
  /**
   * @brief Account-scoped presentation model for Nextcloud Unified Search.
 diff --git a/src/gui/settingsdialog.cpp b/src/gui/settingsdialog.cpp
-index d499d6f794..15f3252be1 100644
+index bec002efa6..cc2e098afd 100644
 --- a/src/gui/settingsdialog.cpp
 +++ b/src/gui/settingsdialog.cpp
 @@ -17,6 +17,7 @@
@@ -3057,10 +3104,10 @@ index dc2cfe6022..9eb7a4ad9a 100644
          msg += tr("Fingerprint (SHA1): <tt>%1</tt>").arg(sha1sum) + QL("<br/>");
      }
 diff --git a/src/gui/systray.cpp b/src/gui/systray.cpp
-index ef5d15077b..c61cf6d91b 100644
+index a2a941109b..b13077dfa9 100644
 --- a/src/gui/systray.cpp
 +++ b/src/gui/systray.cpp
-@@ -47,6 +47,8 @@
+@@ -49,6 +49,8 @@
  #define NOTIFICATIONS_IFACE "org.freedesktop.Notifications"
  #endif
  
@@ -3069,7 +3116,7 @@ index ef5d15077b..c61cf6d91b 100644
  using namespace Qt::StringLiterals;
  
  namespace OCC
-@@ -135,6 +137,7 @@ void Systray::createTrayEngine()
+@@ -149,6 +151,7 @@ void Systray::createTrayEngine()
  
      _trayEngine->addImportPath(QCoreApplication::applicationDirPath() + "/qml");
      _trayEngine->addImportPath("qrc:/qml/theme");
@@ -3077,7 +3124,7 @@ index ef5d15077b..c61cf6d91b 100644
      _trayEngine->addImageProvider("avatars", new ImageProvider);
      _trayEngine->addImageProvider(QLatin1String("svgimage-custom-color"), new OCC::Ui::SvgImageProvider);
      _trayEngine->addImageProvider(QLatin1String("tray-image-provider"), new TrayImageProvider);
-@@ -419,11 +422,11 @@ void Systray::showSearchWindow(int userIndex)
+@@ -436,11 +439,11 @@ void Systray::showSearchWindow(int userIndex)
          return;
      }
  
@@ -3093,7 +3140,7 @@ index ef5d15077b..c61cf6d91b 100644
          return;
      }
  
-@@ -436,7 +439,7 @@ void Systray::showSearchWindow(int userIndex)
+@@ -453,7 +456,7 @@ void Systray::showSearchWindow(int userIndex)
           }},
          {"accountId", targetUserId},
      };
@@ -3102,7 +3149,7 @@ index ef5d15077b..c61cf6d91b 100644
      const auto window = qobject_cast<QQuickWindow *>(createdObject);
      if (!window) {
          qCWarning(lcSystray) << "Search window resulted in creation of object that was not a window!";
-@@ -871,15 +874,15 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
+@@ -893,15 +896,15 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
          {"remotePath", remotePath},
      };
  
@@ -3149,20 +3196,20 @@ index 835bcaa1bd..6cc3a09440 100644
 +    }
  }
 diff --git a/src/gui/tray/asyncimageresponse.cpp b/src/gui/tray/asyncimageresponse.cpp
-index 27211bb56d..e3c7d3ebc3 100644
+index c6755af430..7ce35da6a6 100644
 --- a/src/gui/tray/asyncimageresponse.cpp
 +++ b/src/gui/tray/asyncimageresponse.cpp
-@@ -12,6 +12,8 @@
- #include <QPainter>
- #include <QSvgRenderer>
+@@ -18,6 +18,8 @@
+ #include <QUrlQuery>
+ #include <utility>
  
 +#include "common/qtcompat.h"
 +
  #include "accountmanager.h"
+ #include "common/utility.h"
  
- using namespace Qt::StringLiterals;
 diff --git a/src/gui/tray/usermodel.cpp b/src/gui/tray/usermodel.cpp
-index 3f865e4c6d..a4df9ff85f 100644
+index 16855d2de3..11a4ef8301 100644
 --- a/src/gui/tray/usermodel.cpp
 +++ b/src/gui/tray/usermodel.cpp
 @@ -25,6 +25,7 @@
@@ -3186,6 +3233,18 @@ index 525a028fe2..41d3589a8f 100644
  #include "accountmanager.h"
  #include "accountstate.h"
  #include "iconjob.h"
+diff --git a/src/gui/updater/ocupdater.cpp b/src/gui/updater/ocupdater.cpp
+index 60c41e4839..4d99d35f3a 100644
+--- a/src/gui/updater/ocupdater.cpp
++++ b/src/gui/updater/ocupdater.cpp
+@@ -7,6 +7,7 @@
+ #include "theme.h"
+ #include "configfile.h"
+ #include "common/utility.h"
++#include "common/qtcompat.h"
+ #include "accessmanager.h"
+ 
+ #include "updater/ocupdater.h"
 diff --git a/src/gui/userinfo.cpp b/src/gui/userinfo.cpp
 index 4f8268a681..cd60910075 100644
 --- a/src/gui/userinfo.cpp
@@ -3519,6 +3578,40 @@ index 73a10d4eb2..f0cab6c0cb 100644
  
      return decryptedAndUnGzipped;
  }
+diff --git a/src/libsync/clientstatusreportingcommon.cpp b/src/libsync/clientstatusreportingcommon.cpp
+index 65d3b8c398..91643ac7c5 100644
+--- a/src/libsync/clientstatusreportingcommon.cpp
++++ b/src/libsync/clientstatusreportingcommon.cpp
+@@ -7,6 +7,8 @@
+ #include "account.h"
+ #include "clientstatusreportingrecord.h"
+ 
++#include "common/qtcompat.h"
++
+ #include <QLoggingCategory>
+ 
+ #include <algorithm>
+@@ -129,7 +131,7 @@ static bool mergeRecords(QVariantMap &report, const QVector<ClientStatusReportin
+         total[u"oldest"_s] = record._lastOccurence;
+     }
+     report[statusReportCategoryProblems] = problems;
+-    for (const auto &[category, total] : totals.asKeyValueRange()) {
++    for (const auto &[category, total] : asKeyValueRange(totals)) {
+         report[category] = total;
+     }
+     return hasNonConflictEvents;
+diff --git a/src/libsync/clientstatusreportingdatabase.cpp b/src/libsync/clientstatusreportingdatabase.cpp
+index 49f0074c6b..59a321b200 100644
+--- a/src/libsync/clientstatusreportingdatabase.cpp
++++ b/src/libsync/clientstatusreportingdatabase.cpp
+@@ -5,6 +5,7 @@
+ #include "clientstatusreportingdatabase.h"
+ 
+ #include "account.h"
++#include "common/qtcompat.h"
+ #include <configfile.h>
+ 
+ #include <QJsonDocument>
 diff --git a/src/libsync/discovery.cpp b/src/libsync/discovery.cpp
 index 3c12ed9ff4..093fdc061f 100644
 --- a/src/libsync/discovery.cpp
@@ -3807,7 +3900,7 @@ index 0000000000..ba7eb44067
 +
 +QByteArray unGzipData(const QByteArray& inputData);
 diff --git a/src/libsync/logger.cpp b/src/libsync/logger.cpp
-index b901cd24ea..8963aeadb1 100644
+index b2040cf351..c82f29745e 100644
 --- a/src/libsync/logger.cpp
 +++ b/src/libsync/logger.cpp
 @@ -7,6 +7,7 @@
@@ -4046,6 +4139,18 @@ index ac546337d7..1e993c4fd6 100644
  }
  
  bool Theme::displayLegacyImportDialog() const
+diff --git a/src/libsync/vfs/openvfs/vfs_openvfs.cpp b/src/libsync/vfs/openvfs/vfs_openvfs.cpp
+index 79377bdfee..c57658cc95 100644
+--- a/src/libsync/vfs/openvfs/vfs_openvfs.cpp
++++ b/src/libsync/vfs/openvfs/vfs_openvfs.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include "account.h"
+ #include "common/path.h"
++#include "common/qtcompat.h"
+ #include "common/syncjournaldb.h"
+ #include "filesystem.h"
+ #include "hydrationjob.h"
 diff --git a/test/qml/search/testsearch.qml b/test/qml/search/testsearch.qml
 index 9240319872..259d98cbeb 100644
 --- a/test/qml/search/testsearch.qml
@@ -4108,7 +4213,7 @@ index fa2b5bbe01..387cd111eb 100644
  #include "accountstate.h"
  #include "httplogger.h"
 diff --git a/test/testaccountsettings.cpp b/test/testaccountsettings.cpp
-index 58ba8e8c93..35dd17962b 100644
+index 7f85e65530..c524896d72 100644
 --- a/test/testaccountsettings.cpp
 +++ b/test/testaccountsettings.cpp
 @@ -36,6 +36,8 @@
@@ -4194,10 +4299,10 @@ index 6462e62be7..0d8fe2b389 100644
  
  #ifdef HAVE_QHTTPSERVER
 diff --git a/test/testsharingdialog.cpp b/test/testsharingdialog.cpp
-index 6f94863d9a..a0ab5fcced 100644
+index cddb96dcad..eeccca7806 100644
 --- a/test/testsharingdialog.cpp
 +++ b/test/testsharingdialog.cpp
-@@ -955,7 +955,9 @@ class TestSharingDialog : public QObject
+@@ -990,7 +990,9 @@ class TestSharingDialog : public QObject
          const auto effect = avatarObject->findChild<QObject *>(QStringLiteral("recipientAvatarEffect"));
          QVERIFY(effect);
          QVERIFY(effect->property("visible").toBool());
@@ -4209,7 +4314,7 @@ index 6f94863d9a..a0ab5fcced 100644
          QVERIFY(mask);
          QCOMPARE(effect->property("maskSource").value<QObject *>(), mask);
 diff --git a/test/testsyncengine.cpp b/test/testsyncengine.cpp
-index 0ac03da9c4..5743eae1ea 100644
+index 80f1ff88c9..7b6fdf8c19 100644
 --- a/test/testsyncengine.cpp
 +++ b/test/testsyncengine.cpp
 @@ -18,6 +18,7 @@
