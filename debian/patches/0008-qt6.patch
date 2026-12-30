@@ -2639,20 +2639,19 @@ index cf06c93591..95ede1f7eb 100644
  namespace OCC::Gui::Sharing {
  
 diff --git a/src/gui/sharing/recipient.cpp b/src/gui/sharing/recipient.cpp
-index 60ea7820a5..98ada8d639 100644
+index 4218a6fde5..fae7de00a2 100644
 --- a/src/gui/sharing/recipient.cpp
 +++ b/src/gui/sharing/recipient.cpp
-@@ -5,6 +5,8 @@
- 
- #include "recipient.h"
- 
+@@ -8,6 +8,7 @@
+ #include "account.h"
+ #include "sharingconstants.h"
+ #include "theme.h"
 +#include "common/qtcompat.h"
-+
+ 
  #include <algorithm>
  
- #include <QJsonArray>
 diff --git a/src/gui/sharing/recipient.h b/src/gui/sharing/recipient.h
-index 55b51f0c35..eb1d0a4cfd 100644
+index 9c580096e6..af0a2be512 100644
 --- a/src/gui/sharing/recipient.h
 +++ b/src/gui/sharing/recipient.h
 @@ -5,12 +5,14 @@
@@ -2713,7 +2712,7 @@ index 235d273337..ad9eff687d 100644
  namespace OCC::Gui::Sharing
  {
 diff --git a/src/gui/sharing/recipientsearchmodel.cpp b/src/gui/sharing/recipientsearchmodel.cpp
-index df4046d7bb..c50e5db185 100644
+index 41d8161be8..5ed7558b87 100644
 --- a/src/gui/sharing/recipientsearchmodel.cpp
 +++ b/src/gui/sharing/recipientsearchmodel.cpp
 @@ -5,6 +5,8 @@
@@ -2726,7 +2725,7 @@ index df4046d7bb..c50e5db185 100644
  #include <QLoggingCategory>
  
 diff --git a/src/gui/sharing/recipientsearchmodel.h b/src/gui/sharing/recipientsearchmodel.h
-index 19aa51230f..65d02f3d14 100644
+index 083217e5c0..d877741ad1 100644
 --- a/src/gui/sharing/recipientsearchmodel.h
 +++ b/src/gui/sharing/recipientsearchmodel.h
 @@ -5,11 +5,13 @@
@@ -2919,7 +2918,7 @@ index 3d29f46fbd..60d8e78fa4 100644
  
  }
 diff --git a/src/gui/sharing/sharingcontroller.cpp b/src/gui/sharing/sharingcontroller.cpp
-index d182072bd6..06378567bc 100644
+index 4d215dc0a6..c78959bf38 100644
 --- a/src/gui/sharing/sharingcontroller.cpp
 +++ b/src/gui/sharing/sharingcontroller.cpp
 @@ -5,6 +5,8 @@
@@ -2994,7 +2993,7 @@ index 692cecd959..3b4e597f04 100644
  #include <memory>
  #include <vector>
 diff --git a/src/gui/sharing/unifiedsharelistmodel.cpp b/src/gui/sharing/unifiedsharelistmodel.cpp
-index a68c464a26..81601f50b6 100644
+index b3cb749e95..61b78a6000 100644
 --- a/src/gui/sharing/unifiedsharelistmodel.cpp
 +++ b/src/gui/sharing/unifiedsharelistmodel.cpp
 @@ -5,6 +5,8 @@
@@ -3174,7 +3173,7 @@ index 3f865e4c6d..a4df9ff85f 100644
  #ifdef BUILD_FILE_PROVIDER_MODULE
  #include "gui/macOS/fileprovider.h"
 diff --git a/src/gui/trayaccountpopup_qt.cpp b/src/gui/trayaccountpopup_qt.cpp
-index 525a028fe2..41d3589a8f 100644
+index a221e9a089..c93a2a7314 100644
 --- a/src/gui/trayaccountpopup_qt.cpp
 +++ b/src/gui/trayaccountpopup_qt.cpp
 @@ -5,6 +5,8 @@
@@ -3434,7 +3433,7 @@ index 47e129e460..2ba6cff890 100644
  
      promise->start();
 diff --git a/src/libsync/capabilities.cpp b/src/libsync/capabilities.cpp
-index 0bd871d93b..059afd0a44 100644
+index 80b330ddf1..d64ceb6901 100644
 --- a/src/libsync/capabilities.cpp
 +++ b/src/libsync/capabilities.cpp
 @@ -14,6 +14,8 @@
@@ -3520,7 +3519,7 @@ index 73a10d4eb2..f0cab6c0cb 100644
      return decryptedAndUnGzipped;
  }
 diff --git a/src/libsync/discovery.cpp b/src/libsync/discovery.cpp
-index 3c12ed9ff4..093fdc061f 100644
+index b3d2f311aa..8788680cbe 100644
 --- a/src/libsync/discovery.cpp
 +++ b/src/libsync/discovery.cpp
 @@ -23,6 +23,7 @@
