@@ -1223,7 +1223,7 @@ index c51ea74220..ae7bb9e703 100644
  
  void AdvancedSettings::slotRemotePollIntervalChanged(int seconds)
 diff --git a/src/gui/application.cpp b/src/gui/application.cpp
-index 682098431f..73b6b3ae19 100644
+index 30c8aa89b9..0e0962fccf 100644
 --- a/src/gui/application.cpp
 +++ b/src/gui/application.cpp
 @@ -33,6 +33,7 @@
@@ -1234,7 +1234,7 @@ index 682098431f..73b6b3ae19 100644
  
  #include "config.h"
  #include "settings/managedsettingsschema.h"
-@@ -1341,7 +1342,7 @@ void Application::setupTranslations()
+@@ -1343,7 +1344,7 @@ void Application::setupTranslations()
      qCInfo(lcApplication) << "System UI languages are:" << QLocale::system().uiLanguages();
      auto choosenLanguage = enforcedLanguage();
      if (choosenLanguage.isEmpty()) {
@@ -1256,8 +1256,21 @@ index bf2944e618..b8b98ba04d 100644
  #include <QJsonDocument>
  #include <QLoggingCategory>
  #include <QNetworkReply>
+diff --git a/src/gui/assistant/assistantattachment.cpp b/src/gui/assistant/assistantattachment.cpp
+index 4038d6ad03..bab2f48002 100644
+--- a/src/gui/assistant/assistantattachment.cpp
++++ b/src/gui/assistant/assistantattachment.cpp
+@@ -8,6 +8,8 @@
+ #include "common/utility.h"
+ #include "networkjobs.h"
+ 
++#include "common/qtcompat.h"
++
+ #include <QBuffer>
+ #include <QImage>
+ #include <QImageReader>
 diff --git a/src/gui/assistant/assistantclient.cpp b/src/gui/assistant/assistantclient.cpp
-index 1883372889..ff8c6d45f7 100644
+index 201110f4d4..b3ff4951df 100644
 --- a/src/gui/assistant/assistantclient.cpp
 +++ b/src/gui/assistant/assistantclient.cpp
 @@ -8,6 +8,8 @@
@@ -1270,10 +1283,10 @@ index 1883372889..ff8c6d45f7 100644
  #include <QUrlQuery>
  
 diff --git a/src/gui/assistant/assistantcontroller.cpp b/src/gui/assistant/assistantcontroller.cpp
-index 9e0935b753..c673a5afdd 100644
+index 76864fae10..a3035bfb4c 100644
 --- a/src/gui/assistant/assistantcontroller.cpp
 +++ b/src/gui/assistant/assistantcontroller.cpp
-@@ -9,6 +9,8 @@
+@@ -17,6 +17,8 @@
  #include "assistantclient.h"
  #include "assistantutils.h"
  
@@ -1283,7 +1296,7 @@ index 9e0935b753..c673a5afdd 100644
  #include <QJsonArray>
  #include <QJsonObject>
 diff --git a/src/gui/assistant/assistantconversationmodel.cpp b/src/gui/assistant/assistantconversationmodel.cpp
-index e7d5b39362..6aedb61c0c 100644
+index 88f489d05f..2c12b42cce 100644
 --- a/src/gui/assistant/assistantconversationmodel.cpp
 +++ b/src/gui/assistant/assistantconversationmodel.cpp
 @@ -7,6 +7,8 @@
@@ -1295,8 +1308,21 @@ index e7d5b39362..6aedb61c0c 100644
  #include <QJsonArray>
  
  #include <algorithm>
+diff --git a/src/gui/assistant/assistantimageprovider.cpp b/src/gui/assistant/assistantimageprovider.cpp
+index ad344ab059..8982e7fddb 100644
+--- a/src/gui/assistant/assistantimageprovider.cpp
++++ b/src/gui/assistant/assistantimageprovider.cpp
+@@ -3,6 +3,8 @@
+ 
+ #include "assistantimageprovider.h"
+ 
++#include "common/qtcompat.h"
++
+ #include <QMutexLocker>
+ #include <QUuid>
+ 
 diff --git a/src/gui/assistant/assistantmessagemodel.cpp b/src/gui/assistant/assistantmessagemodel.cpp
-index 0375c9645f..e88e6440bc 100644
+index a4a4884931..c0e5a234bb 100644
 --- a/src/gui/assistant/assistantmessagemodel.cpp
 +++ b/src/gui/assistant/assistantmessagemodel.cpp
 @@ -7,6 +7,8 @@
@@ -1308,6 +1334,19 @@ index 0375c9645f..e88e6440bc 100644
  #include <QJsonArray>
  
  #include <utility>
+diff --git a/src/gui/assistant/assistantmodule.cpp b/src/gui/assistant/assistantmodule.cpp
+index 4dea379196..49eb151f82 100644
+--- a/src/gui/assistant/assistantmodule.cpp
++++ b/src/gui/assistant/assistantmodule.cpp
+@@ -11,6 +11,8 @@
+ #include "assistantimageprovider.h"
+ #include "theme.h"
+ 
++#include "common/qtcompat.h"
++
+ #include <QLoggingCategory>
+ #include <QQmlComponent>
+ #include <QQmlEngine>
 diff --git a/src/gui/assistant/assistanttaskmodel.cpp b/src/gui/assistant/assistanttaskmodel.cpp
 index d553a1ce3f..429c9b1dfe 100644
 --- a/src/gui/assistant/assistanttaskmodel.cpp
@@ -1512,7 +1551,7 @@ index 6cae88ef35..234030120f 100644
  #include "folderman.h"
  #include "syncengine.h"
 diff --git a/src/gui/folder.cpp b/src/gui/folder.cpp
-index a81fb4ec0d..369226d3d4 100644
+index 14ac2cf60a..b944be409a 100644
 --- a/src/gui/folder.cpp
 +++ b/src/gui/folder.cpp
 @@ -4,6 +4,7 @@
@@ -1557,7 +1596,7 @@ index fb82fe4057..9b026d6f63 100644
  #include "folderstatusdelegate.h"
  #include <account.h>
 diff --git a/src/gui/folderwizard.cpp b/src/gui/folderwizard.cpp
-index 037296d2de..ea6930e401 100644
+index 3e150472c7..5f23b2ff00 100644
 --- a/src/gui/folderwizard.cpp
 +++ b/src/gui/folderwizard.cpp
 @@ -8,11 +8,10 @@
@@ -1779,7 +1818,7 @@ index f8e377db7a..51fa4e3ade 100644
  
  #include <QBuffer>
 diff --git a/src/gui/owncloudsetupwizard.cpp b/src/gui/owncloudsetupwizard.cpp
-index c9cfdef078..662d4218cd 100644
+index 644c35a147..10f257f1b1 100644
 --- a/src/gui/owncloudsetupwizard.cpp
 +++ b/src/gui/owncloudsetupwizard.cpp
 @@ -4,6 +4,7 @@
@@ -3103,10 +3142,10 @@ index dc2cfe6022..9eb7a4ad9a 100644
          msg += tr("Fingerprint (SHA1): <tt>%1</tt>").arg(sha1sum) + QL("<br/>");
      }
 diff --git a/src/gui/systray.cpp b/src/gui/systray.cpp
-index a2a941109b..b13077dfa9 100644
+index 6c25323da1..fe78ea415e 100644
 --- a/src/gui/systray.cpp
 +++ b/src/gui/systray.cpp
-@@ -49,6 +49,8 @@
+@@ -48,6 +48,8 @@
  #define NOTIFICATIONS_IFACE "org.freedesktop.Notifications"
  #endif
  
@@ -3115,7 +3154,7 @@ index a2a941109b..b13077dfa9 100644
  using namespace Qt::StringLiterals;
  
  namespace OCC
-@@ -149,6 +151,7 @@ void Systray::createTrayEngine()
+@@ -148,6 +150,7 @@ void Systray::createTrayEngine()
  
      _trayEngine->addImportPath(QCoreApplication::applicationDirPath() + "/qml");
      _trayEngine->addImportPath("qrc:/qml/theme");
@@ -3123,7 +3162,7 @@ index a2a941109b..b13077dfa9 100644
      _trayEngine->addImageProvider("avatars", new ImageProvider);
      _trayEngine->addImageProvider(QLatin1String("svgimage-custom-color"), new OCC::Ui::SvgImageProvider);
      _trayEngine->addImageProvider(QLatin1String("tray-image-provider"), new TrayImageProvider);
-@@ -436,11 +439,11 @@ void Systray::showSearchWindow(int userIndex)
+@@ -425,11 +428,11 @@ void Systray::showSearchWindow(int userIndex)
          return;
      }
  
@@ -3139,7 +3178,7 @@ index a2a941109b..b13077dfa9 100644
          return;
      }
  
-@@ -453,7 +456,7 @@ void Systray::showSearchWindow(int userIndex)
+@@ -442,7 +445,7 @@ void Systray::showSearchWindow(int userIndex)
           }},
          {"accountId", targetUserId},
      };
@@ -3148,7 +3187,7 @@ index a2a941109b..b13077dfa9 100644
      const auto window = qobject_cast<QQuickWindow *>(createdObject);
      if (!window) {
          qCWarning(lcSystray) << "Search window resulted in creation of object that was not a window!";
-@@ -893,15 +896,15 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
+@@ -872,15 +875,15 @@ void Systray::createUnifiedSharingDialog(const AccountPtr &account, const QStrin
          {"remotePath", remotePath},
      };
  
@@ -3672,7 +3711,7 @@ index dcb32a1339..c6df7617d1 100644
  #include "vio/csync_vio_local.h"
  #include "std/c_time.h"
 diff --git a/src/libsync/foldermetadata.cpp b/src/libsync/foldermetadata.cpp
-index 883ba53999..3b130164a2 100644
+index e187f4e308..09f43c2c82 100644
 --- a/src/libsync/foldermetadata.cpp
 +++ b/src/libsync/foldermetadata.cpp
 @@ -3,6 +3,7 @@
