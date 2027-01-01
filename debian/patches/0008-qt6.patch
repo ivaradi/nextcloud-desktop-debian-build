@@ -675,7 +675,7 @@ index dced5a9bde..4027581a9c 100644
  // Note: '/' + 1 == '0'
  #define IS_PREFIX_PATH_OF(prefix, path) \
 diff --git a/src/csync/csync_exclude.cpp b/src/csync/csync_exclude.cpp
-index a48d341c2e..09577a4eee 100644
+index c4f58f2ce8..779304bee3 100644
 --- a/src/csync/csync_exclude.cpp
 +++ b/src/csync/csync_exclude.cpp
 @@ -21,6 +21,7 @@
@@ -695,19 +695,15 @@ index a48d341c2e..09577a4eee 100644
              continue;
          }
          csync_exclude_expand_escapes(line);
-@@ -489,10 +490,10 @@ CSYNC_EXCLUDE_TYPE ExcludedFiles::traversalPatternMatch(const QString &path, Ite
-         QRegularExpressionMatch m;
-         if (filetype == ItemTypeDirectory
-             && _bnameTraversalRegexDir.contains(basePath)) {
--            m = _bnameTraversalRegexDir[basePath].matchView(bnameStr);
-+            m = matchRegularExpression(_bnameTraversalRegexDir[basePath], bnameStr);
-         } else if (filetype == ItemTypeFile
-             && _bnameTraversalRegexFile.contains(basePath)) {
--            m = _bnameTraversalRegexFile[basePath].matchView(bnameStr);
-+            m = matchRegularExpression(_bnameTraversalRegexFile[basePath], bnameStr);
-         } else {
-             continue;
-         }
+@@ -489,7 +490,7 @@ CSYNC_EXCLUDE_TYPE ExcludedFiles::traversalPatternMatch(const QString &path, Ite
+             if (pattern == patterns.cend()) {
+                 continue;
+             }
+-            const auto result = pattern->matchView(subject);
++            const auto result = matchRegularExpression(*pattern, subject);
+             if (!result.hasMatch()) {
+                 continue;
+             }
 diff --git a/src/gui/CMakeLists.txt b/src/gui/CMakeLists.txt
 index cf24530caf..dbc59f7d3b 100644
 --- a/src/gui/CMakeLists.txt
@@ -1726,7 +1722,7 @@ index 81102ff000..716485424d 100644
  
  namespace OCC
 diff --git a/src/gui/ignorelisteditor.cpp b/src/gui/ignorelisteditor.cpp
-index 665d4facb2..00b859f6b5 100644
+index 4b95fbb473..7881deb5d3 100644
 --- a/src/gui/ignorelisteditor.cpp
 +++ b/src/gui/ignorelisteditor.cpp
 @@ -11,6 +11,8 @@
@@ -3651,7 +3647,7 @@ index 49f0074c6b..59a321b200 100644
  
  #include <QJsonDocument>
 diff --git a/src/libsync/discovery.cpp b/src/libsync/discovery.cpp
-index b3d2f311aa..8788680cbe 100644
+index b9b1a744b1..ae59d4c924 100644
 --- a/src/libsync/discovery.cpp
 +++ b/src/libsync/discovery.cpp
 @@ -23,6 +23,7 @@
@@ -3699,7 +3695,7 @@ index ac7b14ec71..f0592a3feb 100644
  
  using namespace Qt::StringLiterals;
 diff --git a/src/libsync/filesystem.cpp b/src/libsync/filesystem.cpp
-index dcb32a1339..c6df7617d1 100644
+index 3b92b8c0fc..09f2b8d72c 100644
 --- a/src/libsync/filesystem.cpp
 +++ b/src/libsync/filesystem.cpp
 @@ -7,6 +7,7 @@
@@ -3986,7 +3982,7 @@ index c3253ca31d..6bd2415f57 100644
  #include <networkjobs.h>
  
 diff --git a/src/libsync/propagateuploadng.cpp b/src/libsync/propagateuploadng.cpp
-index a96ab8806a..7751123737 100644
+index 6be1e12a09..1e475729aa 100644
 --- a/src/libsync/propagateuploadng.cpp
 +++ b/src/libsync/propagateuploadng.cpp
 @@ -18,6 +18,7 @@
@@ -4086,7 +4082,7 @@ index c30564cfd3..ee25140553 100644
          if (policy != validKeys.cend() && policy->serverEnforceable && isServerKeyValueValid(key, value)) {
              serverSettings.enforced.insert(key, value);
 diff --git a/src/libsync/syncengine.cpp b/src/libsync/syncengine.cpp
-index 7cf41d5e5f..820384f635 100644
+index 08926b3b8c..984f23c76a 100644
 --- a/src/libsync/syncengine.cpp
 +++ b/src/libsync/syncengine.cpp
 @@ -18,6 +18,7 @@
@@ -4098,7 +4094,7 @@ index 7cf41d5e5f..820384f635 100644
  #include "discovery.h"
  #include "common/vfs.h"
 diff --git a/src/libsync/syncfileitem.cpp b/src/libsync/syncfileitem.cpp
-index 05b9d55b8e..b546c525d5 100644
+index 3600c39e86..23b43a2aee 100644
 --- a/src/libsync/syncfileitem.cpp
 +++ b/src/libsync/syncfileitem.cpp
 @@ -8,6 +8,7 @@
@@ -4226,7 +4222,7 @@ index 9240319872..259d98cbeb 100644
      }
  
 diff --git a/test/syncenginetestutils.cpp b/test/syncenginetestutils.cpp
-index a7f89c2930..b27e397cfd 100644
+index 779840bcbb..8234acfc64 100644
 --- a/test/syncenginetestutils.cpp
 +++ b/test/syncenginetestutils.cpp
 @@ -468,7 +468,7 @@ FakePropfindReply::FakePropfindReply(FileInfo &remoteRootFileInfo, QNetworkAcces
@@ -4251,7 +4247,7 @@ index fa2b5bbe01..387cd111eb 100644
  #include "accountstate.h"
  #include "httplogger.h"
 diff --git a/test/testaccountsettings.cpp b/test/testaccountsettings.cpp
-index 7f85e65530..c524896d72 100644
+index 240fc847d0..6c6dcb9257 100644
 --- a/test/testaccountsettings.cpp
 +++ b/test/testaccountsettings.cpp
 @@ -36,6 +36,8 @@
@@ -4276,7 +4272,7 @@ index 4bfaf2bb5a..a2c5237690 100644
  #include <QTest>
  #include <QHash>
 diff --git a/test/testfilesystem.cpp b/test/testfilesystem.cpp
-index 460c6f70cb..c735fd9706 100644
+index 4a6783b9fa..069713ecbf 100644
 --- a/test/testfilesystem.cpp
 +++ b/test/testfilesystem.cpp
 @@ -14,6 +14,7 @@
@@ -4312,7 +4308,7 @@ index 73b63811d7..2ace3926c9 100644
  #include "account.h"
  #include "accountstate.h"
 diff --git a/test/testlocaldiscovery.cpp b/test/testlocaldiscovery.cpp
-index c6152ce729..0a5f28c47c 100644
+index 50edb5c447..d839dd0d1b 100644
 --- a/test/testlocaldiscovery.cpp
 +++ b/test/testlocaldiscovery.cpp
 @@ -30,6 +30,7 @@
@@ -4352,7 +4348,7 @@ index cddb96dcad..eeccca7806 100644
          QVERIFY(mask);
          QCOMPARE(effect->property("maskSource").value<QObject *>(), mask);
 diff --git a/test/testsyncengine.cpp b/test/testsyncengine.cpp
-index 80f1ff88c9..7b6fdf8c19 100644
+index d8ab1f8513..f55c5d0d79 100644
 --- a/test/testsyncengine.cpp
 +++ b/test/testsyncengine.cpp
 @@ -18,6 +18,7 @@
